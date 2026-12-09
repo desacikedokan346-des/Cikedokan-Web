@@ -1,1 +1,2028 @@
-<h1>Halo! Ini website pertamaku</h1>
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portal Resmi Pemerintah Desa Cikedokan - Kec. Bayongbong, Kab. Garut</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Plus Jakarta Sans & Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <!-- Chart.js untuk Visualisasi Data Demografi & APBDes -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        heading: ['Plus Jakarta Sans', 'sans-serif'],
+                    },
+                    colors: {
+                        emerald: {
+                            850: '#064e3b',
+                            950: '#022c22',
+                        },
+                        gold: {
+                            400: '#facc15',
+                            500: '#eab308',
+                            600: '#ca8a04',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f1f5f9;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #059669;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #047857;
+        }
+
+        /* Marquee / Running Text Animation */
+        @keyframes marquee {
+            0% { transform: translateX(0%); }
+            100% { transform: translateX(-50%); }
+        }
+        .animate-marquee {
+            display: inline-flex;
+            white-space: nowrap;
+            animation: marquee 32s linear infinite;
+        }
+        .animate-marquee:hover {
+            animation-play-state: paused;
+        }
+
+        /* Subtle Pattern Background */
+        .bg-batik-pattern {
+            background-color: #064e3b;
+            background-image: radial-gradient(rgba(250, 204, 21, 0.12) 1px, transparent 1px),
+                              radial-gradient(rgba(255, 255, 255, 0.06) 1px, #064e3b 1px);
+            background-size: 32px 32px;
+            background-position: 0 0, 16px 16px;
+        }
+
+        /* Glassmorphism Utilities */
+        .glass-card {
+            background: rgba(255, 255, 255, 0.92);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.4);
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 antialiased selection:bg-emerald-600 selection:text-white">
+
+    <!-- ==================== 1. TOP BAR INFORMASI ==================== -->
+    <div class="bg-emerald-950 text-emerald-100 text-xs py-2 border-b border-emerald-800/60">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row justify-between items-center gap-2">
+            <div class="flex flex-wrap items-center justify-center sm:justify-start gap-4">
+                <span class="flex items-center gap-1.5 font-medium text-amber-300">
+                    <i data-lucide="clock" class="w-3.5 h-3.5"></i>
+                    <span id="liveClock">Memuat waktu...</span>
+                </span>
+                <span class="hidden md:inline text-emerald-700">|</span>
+                <a href="mailto:pemdes@cikedokan-garut.desa.id" class="flex items-center gap-1.5 hover:text-white transition">
+                    <i data-lucide="mail" class="w-3.5 h-3.5 text-emerald-400"></i>
+                    pemdes@cikedokan-garut.desa.id
+                </a>
+                <span class="hidden lg:inline text-emerald-700">|</span>
+                <span class="hidden lg:flex items-center gap-1.5 text-emerald-200">
+                    <i data-lucide="phone-call" class="w-3.5 h-3.5 text-rose-400"></i>
+                    Darurat Desa / Ambulans Siaga: <strong class="text-white">0812-2345-6789</strong>
+                </span>
+            </div>
+            <div class="flex items-center gap-3">
+                <span class="text-emerald-300 hidden sm:inline">Ikuti Kami:</span>
+                <a href="#kontak" aria-label="Instagram Desa" class="hover:text-amber-400 transition"><i data-lucide="instagram" class="w-3.5 h-3.5"></i></a>
+                <a href="#kontak" aria-label="Facebook Desa" class="hover:text-amber-400 transition"><i data-lucide="facebook" class="w-3.5 h-3.5"></i></a>
+                <a href="#kontak" aria-label="Youtube Desa" class="hover:text-amber-400 transition"><i data-lucide="youtube" class="w-3.5 h-3.5"></i></a>
+                <span class="bg-emerald-800 text-amber-300 px-2 py-0.5 rounded text-[11px] font-semibold tracking-wide">
+                    IDM 2026: DESA MANDIRI
+                </span>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== HEADER & NAVIGASI UTAMA ==================== -->
+    <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md shadow-sm border-b border-slate-200">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <!-- Logo Resmi Pemkab Garut & Desa Cikedokan -->
+                <a href="#beranda" class="flex items-center gap-3.5 group">
+                    <!-- Custom SVG Lambang Perisai Khas Kabupaten Garut / Pangirutan -->
+                    <div class="relative w-12 h-12 flex items-center justify-center shrink-0">
+                        <svg viewBox="0 0 100 115" class="w-12 h-12 drop-shadow-sm group-hover:scale-105 transition-transform">
+                            <!-- Perisai Luar Emas -->
+                            <path d="M50 3 L94 18 V56 C94 84 74 103 50 112 C26 103 6 84 6 56 V18 L50 3 Z" fill="#ca8a04"/>
+                            <!-- Perisai Dalam Hijau Zamrud -->
+                            <path d="M50 8 L89 21 V55 C89 80 71 97 50 106 C29 97 11 80 11 55 V21 L50 8 Z" fill="#065f46"/>
+                            <!-- Bintang Ketuhanan -->
+                            <polygon points="50,15 53,23 61,23 55,28 57,36 50,31 43,36 45,28 39,23 47,23" fill="#facc15"/>
+                            <!-- Siluet Gunung Cikuray & Papandayan -->
+                            <path d="M18 65 L40 40 L54 55 L68 38 L82 65 Z" fill="#10b981"/>
+                            <path d="M40 40 L47 48 L35 50 Z" fill="#ecfdf5" opacity="0.8"/>
+                            <!-- Aliran Sungai Cimanuk / Irigasi -->
+                            <path d="M22 72 Q50 64 78 72 Q50 78 22 72 Z" fill="#38bdf8"/>
+                            <!-- Padi & Kapas Simbol Kemakmuran -->
+                            <path d="M25 82 Q50 95 75 82" stroke="#facc15" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+                            <!-- Pita Pangirutan -->
+                            <rect x="24" y="88" width="52" height="11" rx="3" fill="#fef08a"/>
+                            <text x="50" y="96" font-size="6.5" font-weight="bold" text-anchor="middle" fill="#064e3b" font-family="sans-serif">PANGIRUTAN</text>
+                        </svg>
+                    </div>
+                    <div>
+                        <div class="flex items-center gap-1.5">
+                            <span class="text-[11px] font-bold uppercase tracking-wider text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded-full border border-emerald-200">
+                                Pemerintah Desa
+                            </span>
+                        </div>
+                        <h1 class="font-heading font-extrabold text-lg sm:text-xl text-slate-900 leading-tight tracking-tight">
+                            DESA CIKEDOKAN
+                        </h1>
+                        <p class="text-xs text-slate-500 font-medium">
+                            Kec. Bayongbong, Kab. Garut - Jawa Barat
+                        </p>
+                    </div>
+                </a>
+
+                <!-- Desktop Navigation -->
+                <nav class="hidden xl:flex items-center gap-1">
+                    <a href="#beranda" class="nav-link px-3 py-2 rounded-lg text-sm font-semibold text-emerald-700 bg-emerald-50">Beranda</a>
+                    <a href="#profil" class="nav-link px-3 py-2 rounded-lg text-sm font-medium text-slate-600 hover:text-emerald-700 hover:bg-slate-100 transition">Profil Desa</a>
+                    <a href="#pemerintahan" class="nav-link px-3 py-2 rounded-lg text-sm font-medium text-slate-600 hover:text-emerald-700 hover:bg-slate-100 transition">Pemerintahan</a>
+                    <a href="#layanan" class="nav-link px-3 py-2 rounded-lg text-sm font-medium text-slate-600 hover:text-emerald-700 hover:bg-slate-100 transition">Layanan Mandiri</a>
+                    <a href="#apbdes" class="nav-link px-3 py-2 rounded-lg text-sm font-medium text-slate-600 hover:text-emerald-700 hover:bg-slate-100 transition">Transparansi APBDes</a>
+                    <a href="#potensi" class="nav-link px-3 py-2 rounded-lg text-sm font-medium text-slate-600 hover:text-emerald-700 hover:bg-slate-100 transition">Potensi & UMKM</a>
+                    <a href="#berita" class="nav-link px-3 py-2 rounded-lg text-sm font-medium text-slate-600 hover:text-emerald-700 hover:bg-slate-100 transition">Berita</a>
+                    <a href="#pengaduan" class="ml-2 px-4 py-2 rounded-xl text-sm font-semibold bg-emerald-700 text-white hover:bg-emerald-800 shadow-sm transition flex items-center gap-1.5">
+                        <i data-lucide="message-square-warning" class="w-4 h-4 text-amber-300"></i>
+                        Lapor Warga
+                    </a>
+                </nav>
+
+                <!-- Mobile Menu Button -->
+                <div class="flex items-center gap-2 xl:hidden">
+                    <button onclick="openSuratModal('Surat Keterangan Umum')" class="hidden sm:flex items-center gap-1.5 bg-emerald-700 text-white text-xs font-semibold px-3 py-2 rounded-lg">
+                        <i data-lucide="file-text" class="w-3.5 h-3.5"></i> Ajukan Surat
+                    </button>
+                    <button id="mobileMenuBtn" aria-label="Buka Menu" class="p-2.5 rounded-xl text-slate-700 hover:bg-slate-100 border border-slate-200">
+                        <i data-lucide="menu" class="w-6 h-6"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Dropdown Menu -->
+        <div id="mobileMenu" class="hidden xl:hidden bg-white border-t border-slate-200 px-4 pt-3 pb-5 shadow-xl">
+            <div class="grid grid-cols-1 gap-1.5">
+                <a href="#beranda" class="mobile-nav-link px-3 py-2.5 rounded-lg text-sm font-semibold bg-emerald-50 text-emerald-800">Beranda</a>
+                <a href="#profil" class="mobile-nav-link px-3 py-2.5 rounded-lg text-sm font-medium text-slate-700 hover:bg-slate-50">Profil & Demografi Desa</a>
+                <a href="#pemerintahan" class="mobile-nav-link px-3 py-2.5 rounded-lg text-sm font-medium text-slate-700 hover:bg-slate-50">Struktur Pemerintahan & Lembaga</a>
+                <a href="#layanan" class="mobile-nav-link px-3 py-2.5 rounded-lg text-sm font-medium text-slate-700 hover:bg-slate-50">Layanan Administrasi Mandiri</a>
+                <a href="#apbdes" class="mobile-nav-link px-3 py-2.5 rounded-lg text-sm font-medium text-slate-700 hover:bg-slate-50">Transparansi APBDes 2026</a>
+                <a href="#potensi" class="mobile-nav-link px-3 py-2.5 rounded-lg text-sm font-medium text-slate-700 hover:bg-slate-50">Potensi Pertanian & UMKM</a>
+                <a href="#berita" class="mobile-nav-link px-3 py-2.5 rounded-lg text-sm font-medium text-slate-700 hover:bg-slate-50">Berita & Agenda Desa</a>
+                <a href="#pengaduan" class="mobile-nav-link mt-2 px-4 py-3 rounded-xl text-sm font-semibold bg-emerald-700 text-white text-center">
+                    Lapor Kang Kades (Pengaduan Warga)
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- ==================== 2. RUNNING TEXT PENGUMUMAN ==================== -->
+    <div class="bg-amber-50 border-b border-amber-200/80 py-2.5 overflow-hidden">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center gap-3">
+            <span class="shrink-0 inline-flex items-center gap-1.5 bg-amber-500 text-slate-950 text-xs font-extrabold px-3 py-1 rounded-full shadow-sm uppercase tracking-wider">
+                <i data-lucide="megaphone" class="w-3.5 h-3.5"></i> Info Desa
+            </span>
+            <div class="overflow-hidden relative w-full">
+                <div class="animate-marquee text-xs sm:text-sm font-medium text-slate-800">
+                    <span class="mx-6">📢 <strong>Penyaluran BLT Dana Desa Tahap IV Tahun 2026</strong> dilaksanakan pada Jumat, 12 Desember 2026 pukul 08.30 WIB di Aula Kantor Desa Cikedokan (harap membawa KTP & KK asli).</span>
+                    <span class="mx-6">🩺 <strong>Jadwal Posyandu Melati I - IV:</strong> Pemeriksaan ibu hamil, imunisasi balita, dan pemberian makanan tambahan (PMT) serentak hari Selasa pekan depan.</span>
+                    <span class="mx-6">🪪 <strong>Pelayanan Administrasi Kependudukan (Adminduk) Terintegrasi:</strong> Pembuatan KTP-el, KK, dan Akta Kelahiran kini dapat diajukan langsung melalui menu Layanan Mandiri Online tanpa antre.</span>
+                    <span class="mx-6">🌱 <strong>Program Ketahanan Pangan Hortikultura:</strong> Pendaftaran bantuan bibit kentang & cabai merah bagi kelompok tani Desa Cikedokan dibuka hingga 20 Desember 2026.</span>
+                    <!-- Duplikasi untuk kelancaran loop -->
+                    <span class="mx-6">📢 <strong>Penyaluran BLT Dana Desa Tahap IV Tahun 2026</strong> dilaksanakan pada Jumat, 12 Desember 2026 pukul 08.30 WIB di Aula Kantor Desa Cikedokan (harap membawa KTP & KK asli).</span>
+                    <span class="mx-6">🩺 <strong>Jadwal Posyandu Melati I - IV:</strong> Pemeriksaan ibu hamil, imunisasi balita, dan pemberian makanan tambahan (PMT) serentak hari Selasa pekan depan.</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== HERO SECTION ==================== -->
+    <section id="beranda" class="relative bg-batik-pattern text-white overflow-hidden pt-12 pb-24 lg:pt-20 lg:pb-32">
+        <!-- Ilustrasi SVG Pemandangan Gunung Cikuray & Hamparan Pertanian Bayongbong -->
+        <div class="absolute inset-0 pointer-events-none overflow-hidden">
+            <svg viewBox="0 0 1440 520" preserveAspectRatio="none" class="absolute bottom-0 w-full h-full opacity-30">
+                <defs>
+                    <linearGradient id="mountGrad1" x1="0%" y1="0%" x2="0%" y2="100%">
+                        <stop offset="0%" stop-color="#10b981" stop-opacity="0.7"/>
+                        <stop offset="100%" stop-color="#022c22" stop-opacity="0.95"/>
+                    </linearGradient>
+                    <linearGradient id="mountGrad2" x1="0%" y1="0%" x2="0%" y2="100%">
+                        <stop offset="0%" stop-color="#34d399" stop-opacity="0.45"/>
+                        <stop offset="100%" stop-color="#064e3b" stop-opacity="0.9"/>
+                    </linearGradient>
+                </defs>
+                <!-- Puncak Gunung Cikuray di Kejauhan -->
+                <path d="M0 380 L280 160 L520 320 L840 110 L1160 310 L1440 190 V520 H0 Z" fill="url(#mountGrad2)"/>
+                <!-- Perbukitan Terasering Bayongbong -->
+                <path d="M0 430 Q360 310 720 410 T1440 360 V520 H0 Z" fill="url(#mountGrad1)"/>
+                <path d="M0 470 Q480 420 960 465 T1440 445 V520 H0 Z" fill="#022c22"/>
+            </svg>
+            <!-- Cahaya Aksen Emas -->
+            <div class="absolute -top-24 -right-24 w-96 h-96 bg-amber-400/15 rounded-full blur-3xl"></div>
+            <div class="absolute bottom-10 -left-24 w-80 h-80 bg-emerald-400/15 rounded-full blur-3xl"></div>
+        </div>
+
+        <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+                <!-- Kolom Teks Utama -->
+                <div class="lg:col-span-7 space-y-6 text-center lg:text-left">
+                    <div class="inline-flex items-center gap-2 bg-emerald-900/90 border border-emerald-600/60 px-4 py-1.5 rounded-full text-xs sm:text-sm font-medium text-amber-300 shadow-md">
+                        <span class="w-2 h-2 rounded-full bg-amber-400 animate-ping"></span>
+                        Sampurasun! Wilujeng Sumping di Portal Digital Desa
+                    </div>
+
+                    <h2 class="font-heading font-extrabold text-3xl sm:text-5xl lg:text-[3.25rem] leading-[1.15] tracking-tight text-white">
+                        Mewujudkan <span class="text-amber-400">Desa Cikedokan</span> yang Mandiri, Agamis, dan Sejahtera
+                    </h2>
+
+                    <p class="text-base sm:text-lg text-emerald-100/90 max-w-2xl mx-auto lg:mx-0 leading-relaxed">
+                        Pusat layanan publik digital terpadu, informasi pembangunan, transparansi anggaran desa, serta etalase potensi agrowisata dan UMKM unggulan di kaki pegunungan Kecamatan Bayongbong, Kabupaten Garut.
+                    </p>
+
+                    <!-- Tombol Aksi Cepat -->
+                    <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4 pt-2">
+                        <button onclick="openSuratModal('Surat Keterangan Usaha (SKU)')" class="w-full sm:w-auto px-7 py-4 rounded-2xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-bold text-sm sm:text-base shadow-lg shadow-amber-500/20 transition transform hover:-translate-y-0.5 flex items-center justify-center gap-2.5">
+                            <i data-lucide="file-signature" class="w-5 h-5"></i>
+                            Ajukan Surat Online
+                        </button>
+                        <a href="#apbdes" class="w-full sm:w-auto px-7 py-4 rounded-2xl bg-emerald-800/80 hover:bg-emerald-700 text-white border border-emerald-500/50 font-semibold text-sm sm:text-base backdrop-blur-sm transition flex items-center justify-center gap-2.5">
+                            <i data-lucide="pie-chart" class="w-5 h-5 text-amber-300"></i>
+                            Cek Bansos & APBDes
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Kolom Kartu Sambutan Kepala Desa -->
+                <div class="lg:col-span-5">
+                    <div class="bg-emerald-900/75 backdrop-blur-md border border-emerald-600/40 rounded-3xl p-6 sm:p-7 shadow-2xl relative">
+                        <div class="absolute -top-3 right-6 bg-amber-400 text-slate-950 text-[11px] font-extrabold px-3 py-1 rounded-full uppercase tracking-wider shadow">
+                            Sambutan Kepala Desa
+                        </div>
+                        <div class="flex items-center gap-4 mb-4">
+                            <!-- Ilustrasi Avatar Kepala Desa Berwibawa -->
+                            <div class="w-16 h-16 sm:w-20 sm:h-20 rounded-2xl bg-gradient-to-br from-amber-300 to-amber-500 p-0.5 shrink-0 shadow-md">
+                                <div class="w-full h-full bg-emerald-950 rounded-[14px] flex items-center justify-center overflow-hidden">
+                                    <svg viewBox="0 0 80 80" class="w-16 h-16">
+                                        <circle cx="40" cy="28" r="14" fill="#fde68a"/>
+                                        <!-- Peci Nasional Hitam -->
+                                        <path d="M25 22 C25 13 55 13 55 22 L54 25 L26 25 Z" fill="#1e293b"/>
+                                        <!-- Seragam PDH Putih -->
+                                        <path d="M16 74 C16 53 64 53 64 74 Z" fill="#f8fafc"/>
+                                        <path d="M40 46 L34 58 L40 68 L46 58 Z" fill="#059669"/>
+                                        <circle cx="40" cy="54" r="2" fill="#eab308"/>
+                                    </svg>
+                                </div>
+                            </div>
+                            <div>
+                                <h3 class="font-heading font-bold text-lg text-white">H. Asep Saepudin, S.IP.</h3>
+                                <p class="text-xs text-amber-300 font-semibold">Kepala Desa Cikedokan</p>
+                                <p class="text-[11px] text-emerald-200 mt-0.5">Masa Bakti 2021 – 2029</p>
+                            </div>
+                        </div>
+                        <blockquote class="text-sm text-emerald-100/95 italic leading-relaxed border-l-2 border-amber-400 pl-3.5 mb-4">
+                            "Digitalisasi pelayanan desa adalah wujud komitmen kami menghadirkan birokrasi yang cepat, transparan, dan dekat dengan masyarakat. Mari bersama membangun Cikedokan sebagai lumbung pangan dan desa wisata unggulan di Garut."
+                        </blockquote>
+                        <div class="flex items-center justify-between text-xs text-emerald-300 pt-3 border-t border-emerald-700/60">
+                            <span>Kode Kemendagri: <strong class="text-white">32.05.17.2008</strong></span>
+                            <span>Kode Pos: <strong class="text-white">44162</strong></span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== KARTU STATISTIK RINGKAS DESA (OVERLAP HERO) ==================== -->
+    <section class="relative z-10 -mt-14 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
+            <!-- Stat 1: Luas Wilayah -->
+            <div class="bg-white rounded-2xl p-5 sm:p-6 shadow-lg border border-slate-100 flex items-center gap-4 hover:border-emerald-300 transition">
+                <div class="w-13 h-13 rounded-2xl bg-emerald-50 text-emerald-700 flex items-center justify-center p-3 shrink-0">
+                    <i data-lucide="map" class="w-7 h-7"></i>
+                </div>
+                <div>
+                    <p class="text-xs font-semibold uppercase tracking-wider text-slate-400">Luas Wilayah</p>
+                    <p class="font-heading font-extrabold text-2xl text-slate-900">412,5 <span class="text-sm font-semibold text-slate-500">Ha</span></p>
+                    <p class="text-xs text-emerald-600 font-medium mt-0.5">72% Lahan Pertanian Subur</p>
+                </div>
+            </div>
+
+            <!-- Stat 2: Jumlah Penduduk -->
+            <div class="bg-white rounded-2xl p-5 sm:p-6 shadow-lg border border-slate-100 flex items-center gap-4 hover:border-emerald-300 transition">
+                <div class="w-13 h-13 rounded-2xl bg-blue-50 text-blue-700 flex items-center justify-center p-3 shrink-0">
+                    <i data-lucide="users" class="w-7 h-7"></i>
+                </div>
+                <div>
+                    <p class="text-xs font-semibold uppercase tracking-wider text-slate-400">Jumlah Penduduk</p>
+                    <p class="font-heading font-extrabold text-2xl text-slate-900">6.842 <span class="text-sm font-semibold text-slate-500">Jiwa</span></p>
+                    <p class="text-xs text-blue-600 font-medium mt-0.5">2.115 Kepala Keluarga (KK)</p>
+                </div>
+            </div>
+
+            <!-- Stat 3: Wilayah Administrasi -->
+            <div class="bg-white rounded-2xl p-5 sm:p-6 shadow-lg border border-slate-100 flex items-center gap-4 hover:border-emerald-300 transition">
+                <div class="w-13 h-13 rounded-2xl bg-amber-50 text-amber-600 flex items-center justify-center p-3 shrink-0">
+                    <i data-lucide="home" class="w-7 h-7"></i>
+                </div>
+                <div>
+                    <p class="text-xs font-semibold uppercase tracking-wider text-slate-400">Wilayah Administrasi</p>
+                    <p class="font-heading font-extrabold text-2xl text-slate-900">3 <span class="text-sm font-semibold text-slate-500">Dusun</span></p>
+                    <p class="text-xs text-amber-700 font-medium mt-0.5">11 Rukun Warga (RW) & 38 RT</p>
+                </div>
+            </div>
+
+            <!-- Stat 4: Indeks Desa Membangun -->
+            <div class="bg-white rounded-2xl p-5 sm:p-6 shadow-lg border border-slate-100 flex items-center gap-4 hover:border-emerald-300 transition">
+                <div class="w-13 h-13 rounded-2xl bg-purple-50 text-purple-700 flex items-center justify-center p-3 shrink-0">
+                    <i data-lucide="award" class="w-7 h-7"></i>
+                </div>
+                <div>
+                    <p class="text-xs font-semibold uppercase tracking-wider text-slate-400">Status IDM 2026</p>
+                    <p class="font-heading font-extrabold text-2xl text-emerald-700">MANDIRI</p>
+                    <p class="text-xs text-slate-500 font-medium mt-0.5">Skor IDM: <strong class="text-slate-800">0.8412</strong></p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 3. PROFIL & DEMOGRAFI DESA CIKEDOKAN ==================== -->
+    <section id="profil" class="py-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center max-w-3xl mx-auto mb-12">
+            <span class="text-xs font-bold uppercase tracking-widest text-emerald-700 bg-emerald-100/80 px-3.5 py-1.5 rounded-full">
+                Mengenal Lebih Dekat
+            </span>
+            <h2 class="font-heading font-extrabold text-3xl sm:text-4xl text-slate-900 mt-3">
+                Profil & Demografi Desa Cikedokan
+            </h2>
+            <p class="text-slate-600 mt-3 text-sm sm:text-base">
+                Terletak di dataran tinggi kaki Gunung Cikuray, Desa Cikedokan memiliki kekayaan alam agraris, budaya Sunda yang kental, serta sumber daya manusia yang produktif.
+            </p>
+        </div>
+
+        <!-- Tab Navigasi Profil -->
+        <div class="flex flex-wrap justify-center gap-2 sm:gap-3 mb-8" role="tablist">
+            <button onclick="switchProfilTab('sejarah')" id="tab-sejarah" class="profil-tab active px-5 py-3 rounded-xl text-sm font-bold bg-emerald-700 text-white shadow-md transition flex items-center gap-2">
+                <i data-lucide="book-open" class="w-4 h-4"></i> Sejarah & Gambaran Umum
+            </button>
+            <button onclick="switchProfilTab('visimisi')" id="tab-visimisi" class="profil-tab px-5 py-3 rounded-xl text-sm font-semibold bg-white text-slate-700 hover:bg-emerald-50 border border-slate-200 transition flex items-center gap-2">
+                <i data-lucide="target" class="w-4 h-4"></i> Visi & Misi Desa
+            </button>
+            <button onclick="switchProfilTab('wilayah')" id="tab-wilayah" class="profil-tab px-5 py-3 rounded-xl text-sm font-semibold bg-white text-slate-700 hover:bg-emerald-50 border border-slate-200 transition flex items-center gap-2">
+                <i data-lucide="compass" class="w-4 h-4"></i> Peta & Batas Wilayah
+            </button>
+            <button onclick="switchProfilTab('demografi')" id="tab-demografi" class="profil-tab px-5 py-3 rounded-xl text-sm font-semibold bg-white text-slate-700 hover:bg-emerald-50 border border-slate-200 transition flex items-center gap-2">
+                <i data-lucide="bar-chart-3" class="w-4 h-4"></i> Statistik Demografi
+            </button>
+        </div>
+
+        <!-- Konten Tab 1: Sejarah & Gambaran Umum -->
+        <div id="content-sejarah" class="profil-content bg-white rounded-3xl p-6 sm:p-10 shadow-sm border border-slate-200/80">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+                <div class="lg:col-span-7 space-y-4">
+                    <div class="inline-flex items-center gap-2 text-emerald-700 font-bold text-sm">
+                        <i data-lucide="landmark" class="w-4 h-4"></i> Asal-Usul & Topografi Wilayah
+                    </div>
+                    <h3 class="font-heading font-bold text-2xl text-slate-900">
+                        Lumbung Hortikultura di Kaki Pegunungan Bayongbong
+                    </h3>
+                    <p class="text-slate-600 leading-relaxed text-sm sm:text-base">
+                        Nama <strong>Cikedokan</strong> berasal dari bahasa Sunda, yakni <em>"Ci"</em> (Cai/Air) dan <em>"Kedokan"</em> (petak sawah atau mata air yang menggenangi lahan pertanian subur). Sejak era kolonial hingga pasca-kemerdekaan, kawasan ini dikenal sebagai wilayah dengan sumber mata air pegunungan yang jernih dan tanah vulkanik andosol yang sangat subur.
+                    </p>
+                    <p class="text-slate-600 leading-relaxed text-sm sm:text-base">
+                        Secara geografis, Desa Cikedokan berada di Kecamatan Bayongbong, Kabupaten Garut pada ketinggian <strong>950 – 1.250 mdpl</strong> dengan suhu udara sejuk berkisar 17°C–24°C. Kondisi iklim mikro ini menjadikan Cikedokan salah satu sentra penghasil sayuran dataran tinggi terbaik di Jawa Barat (kentang, kubis, wortel, cabai) sekaligus pusat budidaya ternak unggulan <strong>Domba Garut</strong>.
+                    </p>
+                    <div class="grid grid-cols-2 sm:grid-cols-3 gap-3 pt-3">
+                        <div class="bg-slate-50 p-3.5 rounded-xl border border-slate-200/70">
+                            <span class="text-xs text-slate-500 block">Ketinggian Wilayah</span>
+                            <strong class="text-slate-900 text-sm sm:text-base">± 1.120 mdpl</strong>
+                        </div>
+                        <div class="bg-slate-50 p-3.5 rounded-xl border border-slate-200/70">
+                            <span class="text-xs text-slate-500 block">Curah Hujan</span>
+                            <strong class="text-slate-900 text-sm sm:text-base">2.450 mm/tahun</strong>
+                        </div>
+                        <div class="bg-slate-50 p-3.5 rounded-xl border border-slate-200/70 col-span-2 sm:col-span-1">
+                            <span class="text-xs text-slate-500 block">Jarak ke Ibu Kota Kab.</span>
+                            <strong class="text-slate-900 text-sm sm:text-base">± 14 Km (Tarogong)</strong>
+                        </div>
+                    </div>
+                </div>
+                <div class="lg:col-span-5">
+                    <!-- Ilustrasi Infografis Ekosistem Desa Cikedokan -->
+                    <div class="bg-gradient-to-br from-emerald-800 to-emerald-950 rounded-2xl p-6 text-white shadow-lg">
+                        <h4 class="font-heading font-bold text-lg text-amber-300 mb-4 flex items-center gap-2">
+                            <i data-lucide="sprout" class="w-5 h-5"></i> Tata Guna Lahan Desa
+                        </h4>
+                        <div class="space-y-4">
+                            <div>
+                                <div class="flex justify-between text-xs font-semibold mb-1">
+                                    <span>Lahan Pertanian Hortikultura & Ladang</span>
+                                    <span class="text-amber-300">235,0 Ha (57%)</span>
+                                </div>
+                                <div class="w-full bg-emerald-950 rounded-full h-2.5">
+                                    <div class="bg-amber-400 h-2.5 rounded-full" style="width: 57%"></div>
+                                </div>
+                            </div>
+                            <div>
+                                <div class="flex justify-between text-xs font-semibold mb-1">
+                                    <span>Pesawahan Irigasi Teknis & Setengah Teknis</span>
+                                    <span class="text-emerald-300">74,2 Ha (18%)</span>
+                                </div>
+                                <div class="w-full bg-emerald-950 rounded-full h-2.5">
+                                    <div class="bg-emerald-400 h-2.5 rounded-full" style="width: 18%"></div>
+                                </div>
+                            </div>
+                            <div>
+                                <div class="flex justify-between text-xs font-semibold mb-1">
+                                    <span>Pemukiman Warga & Fasilitas Umum</span>
+                                    <span class="text-sky-300">66,0 Ha (16%)</span>
+                                </div>
+                                <div class="w-full bg-emerald-950 rounded-full h-2.5">
+                                    <div class="bg-sky-400 h-2.5 rounded-full" style="width: 16%"></div>
+                                </div>
+                            </div>
+                            <div>
+                                <div class="flex justify-between text-xs font-semibold mb-1">
+                                    <span>Hutan Lindung Desa & Perkebunan Rakyat</span>
+                                    <span class="text-lime-300">37,3 Ha (9%)</span>
+                                </div>
+                                <div class="w-full bg-emerald-950 rounded-full h-2.5">
+                                    <div class="bg-lime-400 h-2.5 rounded-full" style="width: 9%"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Konten Tab 2: Visi & Misi -->
+        <div id="content-visimisi" class="profil-content hidden bg-white rounded-3xl p-6 sm:p-10 shadow-sm border border-slate-200/80">
+            <div class="bg-emerald-900 text-white rounded-2xl p-6 sm:p-8 text-center mb-8 relative overflow-hidden">
+                <span class="text-xs font-bold uppercase tracking-widest text-amber-300">Visi Desa Cikedokan 2021–2029</span>
+                <h3 class="font-heading font-extrabold text-xl sm:text-3xl mt-2 max-w-3xl mx-auto leading-snug">
+                    "Terwujudnya Desa Cikedokan yang MANDIRI, AGAMIS, SEJAHTERA, dan BERDAYA SAING Berbasis Agribisnis Modern serta Tata Kelola Pemerintahan yang Bersih."
+                </h3>
+            </div>
+            <h4 class="font-heading font-bold text-xl text-slate-900 mb-4">Misi Pembangunan Desa:</h4>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <div class="flex gap-4 p-4 rounded-2xl bg-slate-50 border border-slate-200/80">
+                    <span class="w-9 h-9 rounded-xl bg-emerald-700 text-white font-bold flex items-center justify-center shrink-0">1</span>
+                    <div>
+                        <h5 class="font-bold text-slate-900 text-sm sm:text-base">Transformasi Pelayanan Publik Digital</h5>
+                        <p class="text-xs sm:text-sm text-slate-600 mt-1">Menyelenggarakan pemerintahan desa yang transparan, akuntabel, bebas pungli, dan berbasis teknologi informasi.</p>
+                    </div>
+                </div>
+                <div class="flex gap-4 p-4 rounded-2xl bg-slate-50 border border-slate-200/80">
+                    <span class="w-9 h-9 rounded-xl bg-emerald-700 text-white font-bold flex items-center justify-center shrink-0">2</span>
+                    <div>
+                        <h5 class="font-bold text-slate-900 text-sm sm:text-base">Modernisasi Pertanian & Peternakan</h5>
+                        <p class="text-xs sm:text-sm text-slate-600 mt-1">Meningkatkan produktivitas pertanian hortikultura, irigasi desa, serta pembibitan Domba Garut unggul melalui BUMDes.</p>
+                    </div>
+                </div>
+                <div class="flex gap-4 p-4 rounded-2xl bg-slate-50 border border-slate-200/80">
+                    <span class="w-9 h-9 rounded-xl bg-emerald-700 text-white font-bold flex items-center justify-center shrink-0">3</span>
+                    <div>
+                        <h5 class="font-bold text-slate-900 text-sm sm:text-base">Infrastruktur Merata & Berwawasan Lingkungan</h5>
+                        <p class="text-xs sm:text-sm text-slate-600 mt-1">Membangun jalan usaha tani, sarana air bersih, sanitasi layak, serta pelestarian mata air kaki Gunung Cikuray.</p>
+                    </div>
+                </div>
+                <div class="flex gap-4 p-4 rounded-2xl bg-slate-50 border border-slate-200/80">
+                    <span class="w-9 h-9 rounded-xl bg-emerald-700 text-white font-bold flex items-center justify-center shrink-0">4</span>
+                    <div>
+                        <h5 class="font-bold text-slate-900 text-sm sm:text-base">Penguatan SDM, Pendidikan & Nilai Keagamaan</h5>
+                        <p class="text-xs sm:text-sm text-slate-600 mt-1">Menekan angka stunting hingga 0%, memberdayakan pemuda Karang Taruna, dan memakmurkan madrasah/majelis taklim.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Konten Tab 3: Peta & Batas Administratif -->
+        <div id="content-wilayah" class="profil-content hidden bg-white rounded-3xl p-6 sm:p-10 shadow-sm border border-slate-200/80">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+                <div class="lg:col-span-5 space-y-4">
+                    <h3 class="font-heading font-bold text-2xl text-slate-900">Batas Wilayah Administratif</h3>
+                    <p class="text-sm text-slate-600">
+                        Desa Cikedokan terletak di bagian barat daya wilayah Kecamatan Bayongbong, Kabupaten Garut dengan batas-batas sebagai berikut:
+                    </p>
+                    <div class="space-y-3">
+                        <div class="p-3.5 rounded-xl bg-emerald-50/70 border border-emerald-200 flex items-center justify-between">
+                            <span class="text-xs font-bold uppercase text-emerald-800">Sebelah Utara</span>
+                            <span class="text-sm font-semibold text-slate-800">Desa Mekarsari & Desa Sirnagalih</span>
+                        </div>
+                        <div class="p-3.5 rounded-xl bg-amber-50/70 border border-amber-200 flex items-center justify-between">
+                            <span class="text-xs font-bold uppercase text-amber-800">Sebelah Selatan</span>
+                            <span class="text-sm font-semibold text-slate-800">Desa Pamalayan & Kawasan Hutan Cikuray</span>
+                        </div>
+                        <div class="p-3.5 rounded-xl bg-blue-50/70 border border-blue-200 flex items-center justify-between">
+                            <span class="text-xs font-bold uppercase text-blue-800">Sebelah Timur</span>
+                            <span class="text-sm font-semibold text-slate-800">Desa Bayongbong & Desa Mulyasari</span>
+                        </div>
+                        <div class="p-3.5 rounded-xl bg-purple-50/70 border border-purple-200 flex items-center justify-between">
+                            <span class="text-xs font-bold uppercase text-purple-800">Sebelah Barat</span>
+                            <span class="text-sm font-semibold text-slate-800">Desa Banjarsari & Kec. Cisurupan</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="lg:col-span-7">
+                    <!-- Peta Skematik Wilayah Desa Cikedokan -->
+                    <div class="bg-slate-900 rounded-2xl p-4 sm:p-6 text-white relative overflow-hidden border border-slate-700">
+                        <div class="flex items-center justify-between mb-3">
+                            <span class="text-xs font-bold uppercase tracking-wider text-amber-400 flex items-center gap-1.5">
+                                <i data-lucide="map-pin" class="w-4 h-4"></i> Peta Pembagian Wilayah Dusun
+                            </span>
+                            <span class="text-xs text-slate-400">Koordinat: 7°16'42"S 107°49'18"E</span>
+                        </div>
+                        <svg viewBox="0 0 600 320" class="w-full h-auto rounded-xl bg-slate-800/80 border border-slate-700">
+                            <!-- Grid Koordinat -->
+                            <g stroke="#334155" stroke-width="1" stroke-dasharray="4 4">
+                                <line x1="0" y1="80" x2="600" y2="80"/>
+                                <line x1="0" y1="160" x2="600" y2="160"/>
+                                <line x1="0" y1="240" x2="600" y2="240"/>
+                                <line x1="150" y1="0" x2="150" y2="320"/>
+                                <line x1="300" y1="0" x2="300" y2="320"/>
+                                <line x1="450" y1="0" x2="450" y2="320"/>
+                            </g>
+                            <!-- Poligon Dusun I (Cikedokan Kidul) -->
+                            <path d="M90 150 L240 130 L270 250 L120 270 Z" fill="#059669" fill-opacity="0.45" stroke="#34d399" stroke-width="2"/>
+                            <text x="175" y="205" fill="#ecfdf5" font-size="13" font-weight="bold" text-anchor="middle">DUSUN I</text>
+                            <text x="175" y="222" fill="#a7f3d0" font-size="10" text-anchor="middle">RW 01 – RW 04</text>
+
+                            <!-- Poligon Dusun II (Cikedokan Tengah / Pusat Pemerintahan) -->
+                            <path d="M240 130 L390 110 L410 230 L270 250 Z" fill="#d97706" fill-opacity="0.45" stroke="#fbbf24" stroke-width="2"/>
+                            <text x="325" y="175" fill="#fef3c7" font-size="13" font-weight="bold" text-anchor="middle">DUSUN II</text>
+                            <text x="325" y="192" fill="#fde68a" font-size="10" text-anchor="middle">RW 05 – RW 08</text>
+
+                            <!-- Poligon Dusun III (Pasir Eurih / Agrowisata) -->
+                            <path d="M390 110 L520 135 L500 265 L410 230 Z" fill="#0284c7" fill-opacity="0.45" stroke="#38bdf8" stroke-width="2"/>
+                            <text x="458" y="185" fill="#e0f2fe" font-size="13" font-weight="bold" text-anchor="middle">DUSUN III</text>
+                            <text x="458" y="202" fill="#bae6fd" font-size="10" text-anchor="middle">RW 09 – RW 11</text>
+
+                            <!-- Jalan Raya Bayongbong - Cikedokan -->
+                            <path d="M40 175 Q220 155 330 150 T560 165" stroke="#f8fafc" stroke-width="4" fill="none" stroke-linecap="round"/>
+                            <path d="M40 175 Q220 155 330 150 T560 165" stroke="#ef4444" stroke-width="1.5" stroke-dasharray="6 4" fill="none"/>
+
+                            <!-- Titik Kantor Kepala Desa -->
+                            <circle cx="325" cy="150" r="7" fill="#ef4444" stroke="#ffffff" stroke-width="2"/>
+                            <rect x="260" y="118" width="130" height="22" rx="6" fill="#0f172a" stroke="#fbbf24" stroke-width="1"/>
+                            <text x="325" y="133" fill="#fbbf24" font-size="10" font-weight="bold" text-anchor="middle">🏛️ Kantor Desa Cikedokan</text>
+
+                            <!-- Kompas -->
+                            <circle cx="555" cy="45" r="20" fill="#1e293b" stroke="#64748b"/>
+                            <text x="555" y="38" fill="#facc15" font-size="10" font-weight="bold" text-anchor="middle">U</text>
+                            <polygon points="555,40 551,52 555,49 559,52" fill="#ef4444"/>
+                        </svg>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Konten Tab 4: Statistik Demografi Penduduk -->
+        <div id="content-demografi" class="profil-content hidden bg-white rounded-3xl p-6 sm:p-10 shadow-sm border border-slate-200/80">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                <!-- Grafik Mata Pencaharian -->
+                <div class="bg-slate-50 rounded-2xl p-6 border border-slate-200/80">
+                    <h4 class="font-heading font-bold text-lg text-slate-900 mb-1">Komposisi Mata Pencaharian Penduduk</h4>
+                    <p class="text-xs text-slate-500 mb-4">Mayoritas warga bergerak di sektor pertanian hortikultura & peternakan</p>
+                    <div class="h-64">
+                        <canvas id="pekerjaanChart"></canvas>
+                    </div>
+                </div>
+
+                <!-- Grafik Kelompok Usia & Gender -->
+                <div class="bg-slate-50 rounded-2xl p-6 border border-slate-200/80">
+                    <h4 class="font-heading font-bold text-lg text-slate-900 mb-1">Piramida Usia & Jenis Kelamin</h4>
+                    <p class="text-xs text-slate-500 mb-4">Total 6.842 Jiwa (Laki-laki: 3.468 | Perempuan: 3.374)</p>
+                    <div class="h-64">
+                        <canvas id="usiaChart"></canvas>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Ringkasan Tingkat Pendidikan -->
+            <div class="mt-8 pt-6 border-t border-slate-200">
+                <h4 class="font-heading font-bold text-base text-slate-900 mb-4">Tingkat Pendidikan Terakhir Warga</h4>
+                <div class="grid grid-cols-2 sm:grid-cols-5 gap-3">
+                    <div class="p-3.5 rounded-xl bg-emerald-50 border border-emerald-100 text-center">
+                        <span class="text-xs text-slate-500 block">SD / Sederajat</span>
+                        <strong class="text-lg font-extrabold text-emerald-800">2.140</strong>
+                    </div>
+                    <div class="p-3.5 rounded-xl bg-emerald-50 border border-emerald-100 text-center">
+                        <span class="text-xs text-slate-500 block">SMP / MTs</span>
+                        <strong class="text-lg font-extrabold text-emerald-800">1.895</strong>
+                    </div>
+                    <div class="p-3.5 rounded-xl bg-emerald-50 border border-emerald-100 text-center">
+                        <span class="text-xs text-slate-500 block">SMA / SMK / MA</span>
+                        <strong class="text-lg font-extrabold text-emerald-800">1.620</strong>
+                    </div>
+                    <div class="p-3.5 rounded-xl bg-emerald-50 border border-emerald-100 text-center">
+                        <span class="text-xs text-slate-500 block">Diploma / Sarjana</span>
+                        <strong class="text-lg font-extrabold text-emerald-800">482</strong>
+                    </div>
+                    <div class="p-3.5 rounded-xl bg-slate-100 border border-slate-200 text-center col-span-2 sm:col-span-1">
+                        <span class="text-xs text-slate-500 block">Belum / Tidak Sekolah</span>
+                        <strong class="text-lg font-extrabold text-slate-700">705</strong>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 4. STRUKTUR ORGANISASI PEMERINTAHAN DESA ==================== -->
+    <section id="pemerintahan" class="py-20 bg-slate-100/80 border-y border-slate-200/80">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-12">
+                <span class="text-xs font-bold uppercase tracking-widest text-emerald-700 bg-emerald-100 px-3.5 py-1.5 rounded-full">
+                    Aparatur & Lembaga Desa
+                </span>
+                <h2 class="font-heading font-extrabold text-3xl sm:text-4xl text-slate-900 mt-3">
+                    Struktur Pemerintahan Desa Cikedokan
+                </h2>
+                <p class="text-slate-600 mt-3 text-sm sm:text-base">
+                    Susunan Perangkat Desa dan Lembaga Kemasyarakatan Desa (LKD) yang siap melayani masyarakat dengan sepenuh hati.
+                </p>
+            </div>
+
+            <!-- Pimpinan Utama: Kepala Desa & Sekretaris Desa -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6 max-w-4xl mx-auto mb-8">
+                <div class="bg-white rounded-2xl p-6 shadow-sm border-2 border-emerald-600 flex items-center gap-4">
+                    <div class="w-16 h-16 rounded-2xl bg-emerald-800 text-amber-300 flex items-center justify-center font-heading font-extrabold text-xl shrink-0">
+                        KADES
+                    </div>
+                    <div>
+                        <span class="text-[11px] font-bold uppercase tracking-wider bg-emerald-100 text-emerald-800 px-2.5 py-0.5 rounded-full">Kepala Desa</span>
+                        <h3 class="font-heading font-bold text-lg text-slate-900 mt-1">H. Asep Saepudin, S.IP.</h3>
+                        <p class="text-xs text-slate-500">Pemimpin Penyelenggaraan Pemerintahan & Pembangunan Desa</p>
+                    </div>
+                </div>
+
+                <div class="bg-white rounded-2xl p-6 shadow-sm border border-slate-200 flex items-center gap-4">
+                    <div class="w-16 h-16 rounded-2xl bg-slate-800 text-amber-300 flex items-center justify-center font-heading font-extrabold text-xl shrink-0">
+                        SEKDES
+                    </div>
+                    <div>
+                        <span class="text-[11px] font-bold uppercase tracking-wider bg-slate-100 text-slate-700 px-2.5 py-0.5 rounded-full">Sekretaris Desa</span>
+                        <h3 class="font-heading font-bold text-lg text-slate-900 mt-1">Deden Kurniawan, S.Pd.</h3>
+                        <p class="text-xs text-slate-500">Koordinator Pelaksana Teknis Pengelolaan Administrasi & Keuangan</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Grid Kaur, Kasi & Kepala Dusun -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 mb-12" id="perangkatGrid">
+                <!-- Diisi dinamis lewat JS agar rapi -->
+            </div>
+
+            <!-- Lembaga Kemasyarakatan Desa (LKD) -->
+            <div class="bg-white rounded-3xl p-6 sm:p-8 shadow-sm border border-slate-200">
+                <h3 class="font-heading font-bold text-xl text-slate-900 mb-5 flex items-center gap-2">
+                    <i data-lucide="network" class="w-5 h-5 text-emerald-700"></i>
+                    Lembaga Kemasyarakatan & Mitra Desa
+                </h3>
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+                    <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200/80">
+                        <div class="flex items-center justify-between mb-1">
+                            <strong class="text-emerald-800 font-bold text-sm">BPD (Badan Permusyawaratan Desa)</strong>
+                            <span class="text-[11px] bg-emerald-100 text-emerald-800 px-2 py-0.5 rounded font-semibold">9 Anggota</span>
+                        </div>
+                        <p class="text-xs text-slate-600">Ketua: <strong>Drs. H. Undang Suryana</strong> • Menampung & menyalurkan aspirasi masyarakat desa.</p>
+                    </div>
+                    <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200/80">
+                        <div class="flex items-center justify-between mb-1">
+                            <strong class="text-emerald-800 font-bold text-sm">LPM (Lembaga Pemberdayaan Masyarakat)</strong>
+                            <span class="text-[11px] bg-blue-100 text-blue-800 px-2 py-0.5 rounded font-semibold">Mitra Pembangunan</span>
+                        </div>
+                        <p class="text-xs text-slate-600">Ketua: <strong>Ir. Tatang Sutisna</strong> • Perencanaan & penggerak swadaya pembangunan.</p>
+                    </div>
+                    <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200/80">
+                        <div class="flex items-center justify-between mb-1">
+                            <strong class="text-emerald-800 font-bold text-sm">TP-PKK Desa Cikedokan</strong>
+                            <span class="text-[11px] bg-pink-100 text-pink-800 px-2 py-0.5 rounded font-semibold">10 Program Pokok</span>
+                        </div>
+                        <p class="text-xs text-slate-600">Ketua: <strong>Hj. Siti Aminah, S.Ag.</strong> • Pemberdayaan kesejahteraan keluarga & pencegahan stunting.</p>
+                    </div>
+                    <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200/80">
+                        <div class="flex items-center justify-between mb-1">
+                            <strong class="text-emerald-800 font-bold text-sm">Karang Taruna "Tunas Cikuray"</strong>
+                            <span class="text-[11px] bg-amber-100 text-amber-800 px-2 py-0.5 rounded font-semibold">Kepemudaan</span>
+                        </div>
+                        <p class="text-xs text-slate-600">Ketua: <strong>Rizki Fauzi Ramadhan, S.Kom.</strong> • Pengembangan kreativitas, olahraga & wirausaha muda.</p>
+                    </div>
+                    <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200/80">
+                        <div class="flex items-center justify-between mb-1">
+                            <strong class="text-emerald-800 font-bold text-sm">Satlinmas Desa Cikedokan</strong>
+                            <span class="text-[11px] bg-slate-200 text-slate-800 px-2 py-0.5 rounded font-semibold">32 Personel</span>
+                        </div>
+                        <p class="text-xs text-slate-600">Komandan: <strong>Ujang Supriatna</strong> • Keamanan lingkungan & tanggap darurat bencana alam.</p>
+                    </div>
+                    <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200/80">
+                        <div class="flex items-center justify-between mb-1">
+                            <strong class="text-emerald-800 font-bold text-sm">BUMDes "Cikedokan Mandiri"</strong>
+                            <span class="text-[11px] bg-emerald-100 text-emerald-800 px-2 py-0.5 rounded font-semibold">Unit Usaha</span>
+                        </div>
+                        <p class="text-xs text-slate-600">Direktur: <strong>Cecep Hidayat, S.E.</strong> • Pengelolaan saprotan pertanian, air bersih & pasar desa.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 5. LAYANAN ADMINISTRASI MANDIRI ONLINE ==================== -->
+    <section id="layanan" class="py-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-12">
+            <div>
+                <span class="text-xs font-bold uppercase tracking-widest text-emerald-700 bg-emerald-100 px-3.5 py-1.5 rounded-full">
+                    Pelayanan Publik Digital
+                </span>
+                <h2 class="font-heading font-extrabold text-3xl sm:text-4xl text-slate-900 mt-3">
+                    Layanan Administrasi Mandiri Online
+                </h2>
+                <p class="text-slate-600 mt-2 max-w-2xl text-sm sm:text-base">
+                    Ajukan surat keterangan dan pengantar administrasi kependudukan dari rumah. Dapatkan nomor resi otomatis dan pantau proses verifikasi perangkat desa secara real-time.
+                </p>
+            </div>
+            <div class="bg-emerald-50 border border-emerald-200 rounded-2xl px-4 py-3 text-xs text-emerald-900 flex items-center gap-3 shrink-0">
+                <i data-lucide="shield-check" class="w-6 h-6 text-emerald-700 shrink-0"></i>
+                <div>
+                    <strong class="block">Gratis 100% Tanpa Pungutan</strong>
+                    <span>Sesuai Perdes Pelayanan Publik Desa Cikedokan</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Katalog Layanan Surat -->
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-12">
+            <!-- Layanan 1 -->
+            <div class="bg-white rounded-2xl p-6 shadow-sm border border-slate-200 hover:border-emerald-500 hover:shadow-md transition flex flex-col justify-between">
+                <div>
+                    <div class="w-12 h-12 rounded-xl bg-emerald-50 text-emerald-700 flex items-center justify-center mb-4">
+                        <i data-lucide="store" class="w-6 h-6"></i>
+                    </div>
+                    <h3 class="font-heading font-bold text-lg text-slate-900">Surat Keterangan Usaha (SKU)</h3>
+                    <p class="text-xs sm:text-sm text-slate-600 mt-2 leading-relaxed">
+                        Diperlukan untuk persyaratan pengajuan KUR perbankan, legalitas UMKM, dan izin usaha perdagangan warga desa.
+                    </p>
+                    <div class="mt-4 pt-3 border-t border-slate-100 text-xs text-slate-500 space-y-1">
+                        <p>• Syarat: KTP, KK, Foto Tempat Usaha</p>
+                        <p>• Estimasi Selesai: <strong>1 Hari Kerja</strong></p>
+                    </div>
+                </div>
+                <button onclick="openSuratModal('Surat Keterangan Usaha (SKU)')" class="mt-5 w-full py-3 px-4 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white text-sm font-semibold transition flex items-center justify-center gap-2">
+                    Ajukan Surat Ini <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                </button>
+            </div>
+
+            <!-- Layanan 2 -->
+            <div class="bg-white rounded-2xl p-6 shadow-sm border border-slate-200 hover:border-emerald-500 hover:shadow-md transition flex flex-col justify-between">
+                <div>
+                    <div class="w-12 h-12 rounded-xl bg-blue-50 text-blue-700 flex items-center justify-center mb-4">
+                        <i data-lucide="map-pin" class="w-6 h-6"></i>
+                    </div>
+                    <h3 class="font-heading font-bold text-lg text-slate-900">Surat Keterangan Domisili</h3>
+                    <p class="text-xs sm:text-sm text-slate-600 mt-2 leading-relaxed">
+                        Bukti keterangan tempat tinggal resmi warga atau lembaga/perusahaan yang berdomisili di wilayah Desa Cikedokan.
+                    </p>
+                    <div class="mt-4 pt-3 border-t border-slate-100 text-xs text-slate-500 space-y-1">
+                        <p>• Syarat: KTP, KK, Pengantar RT/RW</p>
+                        <p>• Estimasi Selesai: <strong>1 Hari Kerja</strong></p>
+                    </div>
+                </div>
+                <button onclick="openSuratModal('Surat Keterangan Domisili')" class="mt-5 w-full py-3 px-4 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white text-sm font-semibold transition flex items-center justify-center gap-2">
+                    Ajukan Surat Ini <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                </button>
+            </div>
+
+            <!-- Layanan 3 -->
+            <div class="bg-white rounded-2xl p-6 shadow-sm border border-slate-200 hover:border-emerald-500 hover:shadow-md transition flex flex-col justify-between">
+                <div>
+                    <div class="w-12 h-12 rounded-xl bg-amber-50 text-amber-700 flex items-center justify-center mb-4">
+                        <i data-lucide="badge-check" class="w-6 h-6"></i>
+                    </div>
+                    <h3 class="font-heading font-bold text-lg text-slate-900">Surat Pengantar SKCK</h3>
+                    <p class="text-xs sm:text-sm text-slate-600 mt-2 leading-relaxed">
+                        Surat pengantar resmi dari Pemerintah Desa untuk pengurusan SKCK di Polsek Bayongbong maupun Polres Garut.
+                    </p>
+                    <div class="mt-4 pt-3 border-t border-slate-100 text-xs text-slate-500 space-y-1">
+                        <p>• Syarat: KTP, KK, Akta Kelahiran</p>
+                        <p>• Estimasi Selesai: <strong>Selesai di Hari Sama</strong></p>
+                    </div>
+                </div>
+                <button onclick="openSuratModal('Surat Pengantar SKCK')" class="mt-5 w-full py-3 px-4 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white text-sm font-semibold transition flex items-center justify-center gap-2">
+                    Ajukan Surat Ini <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                </button>
+            </div>
+
+            <!-- Layanan 4 -->
+            <div class="bg-white rounded-2xl p-6 shadow-sm border border-slate-200 hover:border-emerald-500 hover:shadow-md transition flex flex-col justify-between">
+                <div>
+                    <div class="w-12 h-12 rounded-xl bg-rose-50 text-rose-700 flex items-center justify-center mb-4">
+                        <i data-lucide="heart-handshake" class="w-6 h-6"></i>
+                    </div>
+                    <h3 class="font-heading font-bold text-lg text-slate-900">Surat Keterangan Tidak Mampu (SKTM)</h3>
+                    <p class="text-xs sm:text-sm text-slate-600 mt-2 leading-relaxed">
+                        Digunakan untuk pengajuan keringanan biaya pendidikan (KIP Kuliah/Sekolah), layanan kesehatan RSUD dr. Slamet Garut, dan bantuan sosial.
+                    </p>
+                    <div class="mt-4 pt-3 border-t border-slate-100 text-xs text-slate-500 space-y-1">
+                        <p>• Syarat: KTP, KK, Surat Pengantar RT</p>
+                        <p>• Estimasi Selesai: <strong>1 Hari Kerja</strong></p>
+                    </div>
+                </div>
+                <button onclick="openSuratModal('Surat Keterangan Tidak Mampu (SKTM)')" class="mt-5 w-full py-3 px-4 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white text-sm font-semibold transition flex items-center justify-center gap-2">
+                    Ajukan Surat Ini <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                </button>
+            </div>
+
+            <!-- Layanan 5 -->
+            <div class="bg-white rounded-2xl p-6 shadow-sm border border-slate-200 hover:border-emerald-500 hover:shadow-md transition flex flex-col justify-between">
+                <div>
+                    <div class="w-12 h-12 rounded-xl bg-purple-50 text-purple-700 flex items-center justify-center mb-4">
+                        <i data-lucide="id-card" class="w-6 h-6"></i>
+                    </div>
+                    <h3 class="font-heading font-bold text-lg text-slate-900">Pengantar KTP-el, KK & Pindah Datang</h3>
+                    <p class="text-xs sm:text-sm text-slate-600 mt-2 leading-relaxed">
+                        Formulir F-1.01 & surat pengantar pembaruan data Kartu Keluarga, perekaman KTP pemula, maupun surat pindah domisili.
+                    </p>
+                    <div class="mt-4 pt-3 border-t border-slate-100 text-xs text-slate-500 space-y-1">
+                        <p>• Syarat: KK Lama, Buku Nikah / Akta Lahir</p>
+                        <p>• Estimasi Selesai: <strong>1–2 Hari Kerja</strong></p>
+                    </div>
+                </div>
+                <button onclick="openSuratModal('Surat Pengantar KTP-el & Kartu Keluarga')" class="mt-5 w-full py-3 px-4 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white text-sm font-semibold transition flex items-center justify-center gap-2">
+                    Ajukan Surat Ini <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                </button>
+            </div>
+
+            <!-- Kartu Lacak Status Pengajuan Surat -->
+            <div class="bg-gradient-to-br from-slate-900 to-emerald-950 rounded-2xl p-6 text-white shadow-lg flex flex-col justify-between">
+                <div>
+                    <div class="inline-flex items-center gap-1.5 bg-amber-400/20 text-amber-300 border border-amber-400/30 px-3 py-1 rounded-full text-xs font-bold mb-3">
+                        <i data-lucide="search" class="w-3.5 h-3.5"></i> Pelacakan Real-Time
+                    </div>
+                    <h3 class="font-heading font-bold text-xl text-white">Lacak Status Pengajuan Surat</h3>
+                    <p class="text-xs text-emerald-100/80 mt-1.5">
+                        Masukkan Nomor Resi pengajuan Anda (Contoh: <code class="bg-white/10 px-1.5 py-0.5 rounded text-amber-300">CKD-2026-8841</code>).
+                    </p>
+
+                    <form id="lacakForm" class="mt-4 space-y-3">
+                        <input type="text" id="inputResi" placeholder="Masukkan Nomor Resi..." required
+                            class="w-full px-4 py-3 rounded-xl bg-white/10 border border-white/20 text-white placeholder-slate-400 text-sm focus:outline-none focus:border-amber-400 uppercase">
+                        <button type="submit" class="w-full py-3 px-4 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-bold text-sm transition">
+                            Cek Status Sekarang
+                        </button>
+                    </form>
+                </div>
+
+                <!-- Hasil Pelacakan -->
+                <div id="hasilLacakBox" class="mt-4 p-3.5 rounded-xl bg-white/10 border border-white/15 text-xs hidden">
+                    <!-- Diisi lewat JS -->
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 6. TRANSPARANSI ANGGARAN (APBDes) & PEMBANGUNAN ==================== -->
+    <section id="apbdes" class="py-20 bg-slate-900 text-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
+                <div>
+                    <span class="text-xs font-bold uppercase tracking-widest text-amber-400 bg-amber-400/10 border border-amber-400/30 px-3.5 py-1.5 rounded-full">
+                        Akuntabilitas Publik
+                    </span>
+                    <h2 class="font-heading font-extrabold text-3xl sm:text-4xl text-white mt-3">
+                        Transparansi APBDes & Pembangunan
+                    </h2>
+                    <p class="text-slate-400 mt-2 max-w-2xl text-sm sm:text-base">
+                        Infografis realisasi Anggaran Pendapatan dan Belanja Desa (APBDes) Cikedokan sebagai bentuk keterbukaan informasi publik kepada seluruh masyarakat.
+                    </p>
+                </div>
+
+                <!-- Filter Tahun Anggaran -->
+                <div class="flex items-center gap-2 bg-slate-800 p-1.5 rounded-2xl border border-slate-700 self-start">
+                    <button onclick="updateApbdesYear('2024')" id="btn-year-2024" class="year-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold text-slate-300 hover:text-white transition">TA 2024</button>
+                    <button onclick="updateApbdesYear('2025')" id="btn-year-2025" class="year-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold text-slate-300 hover:text-white transition">TA 2025</button>
+                    <button onclick="updateApbdesYear('2026')" id="btn-year-2026" class="year-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-emerald-600 text-white shadow transition">TA 2026</button>
+                </div>
+            </div>
+
+            <!-- Ringkasan Angka Utama APBDes -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-10">
+                <div class="bg-slate-800/80 border border-slate-700 rounded-2xl p-6">
+                    <div class="flex items-center justify-between text-slate-400 text-xs font-semibold uppercase mb-2">
+                        <span>Total Pendapatan Desa</span>
+                        <i data-lucide="trending-up" class="w-5 h-5 text-emerald-400"></i>
+                    </div>
+                    <p id="apbdes-pendapatan" class="font-heading font-extrabold text-2xl sm:text-3xl text-emerald-400">Rp 2.485.600.000</p>
+                    <p class="text-xs text-slate-400 mt-1">Sumber: DD, ADD, BHPR & PADes</p>
+                </div>
+
+                <div class="bg-slate-800/80 border border-slate-700 rounded-2xl p-6">
+                    <div class="flex items-center justify-between text-slate-400 text-xs font-semibold uppercase mb-2">
+                        <span>Total Belanja Desa</span>
+                        <i data-lucide="wallet" class="w-5 h-5 text-amber-400"></i>
+                    </div>
+                    <p id="apbdes-belanja" class="font-heading font-extrabold text-2xl sm:text-3xl text-amber-400">Rp 2.430.150.000</p>
+                    <p class="text-xs text-slate-400 mt-1">Serapan Anggaran Berjalan: <strong id="apbdes-serapan" class="text-white">88,4%</strong></p>
+                </div>
+
+                <div class="bg-slate-800/80 border border-slate-700 rounded-2xl p-6">
+                    <div class="flex items-center justify-between text-slate-400 text-xs font-semibold uppercase mb-2">
+                        <span>Surplus / Pembiayaan Netto</span>
+                        <i data-lucide="piggy-bank" class="w-5 h-5 text-sky-400"></i>
+                    </div>
+                    <p id="apbdes-surplus" class="font-heading font-extrabold text-2xl sm:text-3xl text-sky-400">Rp 55.450.000</p>
+                    <p class="text-xs text-slate-400 mt-1">Penyertaan Modal BUMDes & SiLPA</p>
+                </div>
+            </div>
+
+            <!-- Rincian Pendapatan & Belanja -->
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 mb-12">
+                <!-- Rincian Pendapatan -->
+                <div class="bg-slate-800/60 border border-slate-700 rounded-3xl p-6 sm:p-8">
+                    <h3 class="font-heading font-bold text-xl text-white mb-6 flex items-center gap-2">
+                        <span class="w-3 h-3 rounded-full bg-emerald-400"></span> Rincian Pendapatan Desa
+                    </h3>
+                    <div id="list-pendapatan" class="space-y-5">
+                        <!-- Diisi dinamis via JS -->
+                    </div>
+                </div>
+
+                <!-- Rincian Belanja per Bidang -->
+                <div class="bg-slate-800/60 border border-slate-700 rounded-3xl p-6 sm:p-8">
+                    <h3 class="font-heading font-bold text-xl text-white mb-6 flex items-center gap-2">
+                        <span class="w-3 h-3 rounded-full bg-amber-400"></span> Rincian Belanja per Bidang
+                    </h3>
+                    <div id="list-belanja" class="space-y-5">
+                        <!-- Diisi dinamis via JS -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- Daftar Proyek Infrastruktur Desa -->
+            <div class="bg-slate-800/70 border border-slate-700 rounded-3xl p-6 sm:p-8">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-6">
+                    <div>
+                        <h3 class="font-heading font-bold text-xl text-white">Progres Pembangunan Fisik & Infrastruktur</h3>
+                        <p class="text-xs text-slate-400">Monitoring pelaksanaan kegiatan padat karya tunai desa (PKTD)</p>
+                    </div>
+                    <span class="text-xs font-semibold bg-emerald-500/20 text-emerald-300 border border-emerald-500/30 px-3 py-1.5 rounded-full self-start">
+                        4 Proyek Prioritas Tahun Berjalan
+                    </span>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-5" id="proyekList">
+                    <!-- Diisi via JS -->
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 7. POTENSI DESA, PERTANIAN & PRODUK UMKM UNGGULAN ==================== -->
+    <section id="potensi" class="py-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center max-w-3xl mx-auto mb-12">
+            <span class="text-xs font-bold uppercase tracking-widest text-emerald-700 bg-emerald-100 px-3.5 py-1.5 rounded-full">
+                Ekonomi Kreatif & Agribisnis
+            </span>
+            <h2 class="font-heading font-extrabold text-3xl sm:text-4xl text-slate-900 mt-3">
+                Potensi Desa & Produk UMKM Unggulan
+            </h2>
+            <p class="text-slate-600 mt-3 text-sm sm:text-base">
+                Jelajahi hasil bumi dataran tinggi Bayongbong, budidaya Domba Garut, hingga produk olahan pangan kreatif karya warga Desa Cikedokan.
+            </p>
+        </div>
+
+        <!-- Filter Kategori Potensi/UMKM -->
+        <div class="flex flex-wrap justify-center gap-2 mb-8">
+            <button onclick="filterUmkm('semua')" class="umkm-filter active px-4 py-2 rounded-full text-xs sm:text-sm font-bold bg-emerald-700 text-white transition">Semua Potensi</button>
+            <button onclick="filterUmkm('pertanian')" class="umkm-filter px-4 py-2 rounded-full text-xs sm:text-sm font-semibold bg-white text-slate-700 border border-slate-200 hover:bg-emerald-50 transition">Pertanian & Peternakan</button>
+            <button onclick="filterUmkm('kuliner')" class="umkm-filter px-4 py-2 rounded-full text-xs sm:text-sm font-semibold bg-white text-slate-700 border border-slate-200 hover:bg-emerald-50 transition">Olahan Pangan & Kopi</button>
+            <button onclick="filterUmkm('wisata')" class="umkm-filter px-4 py-2 rounded-full text-xs sm:text-sm font-semibold bg-white text-slate-700 border border-slate-200 hover:bg-emerald-50 transition">Agrowisata & Kerajinan</button>
+        </div>
+
+        <!-- Grid Produk UMKM & Potensi -->
+        <div id="umkmGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+            <!-- Diisi via JS -->
+        </div>
+    </section>
+
+    <!-- ==================== 8. BERITA DESA & AGENDA KEGIATAN ==================== -->
+    <section id="berita" class="py-20 bg-slate-100/90 border-t border-slate-200">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
+                <div>
+                    <span class="text-xs font-bold uppercase tracking-widest text-emerald-700 bg-emerald-100 px-3.5 py-1.5 rounded-full">
+                        Kabar Cikedokan
+                    </span>
+                    <h2 class="font-heading font-extrabold text-3xl sm:text-4xl text-slate-900 mt-3">
+                        Berita Terkini & Agenda Desa
+                    </h2>
+                </div>
+                <!-- Filter Berita -->
+                <div class="flex flex-wrap gap-2">
+                    <button onclick="filterBerita('semua')" class="berita-filter active px-3.5 py-1.5 rounded-lg text-xs font-bold bg-emerald-700 text-white">Semua</button>
+                    <button onclick="filterBerita('Pemerintahan')" class="berita-filter px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-white text-slate-700 border border-slate-200">Pemerintahan</button>
+                    <button onclick="filterBerita('Pembangunan')" class="berita-filter px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-white text-slate-700 border border-slate-200">Pembangunan</button>
+                    <button onclick="filterBerita('Sosial')" class="berita-filter px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-white text-slate-700 border border-slate-200">Sosial & UMKM</button>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+                <!-- Grid Artikel Berita (8 Kolom) -->
+                <div id="beritaGrid" class="lg:col-span-8 grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <!-- Diisi via JS -->
+                </div>
+
+                <!-- Sidebar Agenda Kegiatan Mendatang (4 Kolom) -->
+                <div class="lg:col-span-4">
+                    <div class="bg-white rounded-3xl p-6 shadow-sm border border-slate-200 sticky top-24">
+                        <h3 class="font-heading font-bold text-lg text-slate-900 mb-4 flex items-center gap-2">
+                            <i data-lucide="calendar-days" class="w-5 h-5 text-emerald-700"></i>
+                            Agenda Kegiatan Desa
+                        </h3>
+                        <div class="space-y-4">
+                            <div class="flex gap-3.5 p-3 rounded-2xl bg-emerald-50/70 border border-emerald-100">
+                                <div class="w-13 h-13 rounded-xl bg-emerald-700 text-white flex flex-col items-center justify-center shrink-0 px-2.5 py-1.5">
+                                    <span class="text-[10px] font-bold uppercase">DES</span>
+                                    <span class="font-heading font-extrabold text-lg leading-none">12</span>
+                                </div>
+                                <div>
+                                    <h4 class="font-bold text-sm text-slate-900">Penyaluran BLT Dana Desa Tahap IV</h4>
+                                    <p class="text-xs text-slate-600 mt-0.5">08.30 WIB • Aula Kantor Desa Cikedokan</p>
+                                </div>
+                            </div>
+
+                            <div class="flex gap-3.5 p-3 rounded-2xl bg-slate-50 border border-slate-200/70">
+                                <div class="w-13 h-13 rounded-xl bg-amber-500 text-slate-950 flex flex-col items-center justify-center shrink-0 px-2.5 py-1.5">
+                                    <span class="text-[10px] font-bold uppercase">DES</span>
+                                    <span class="font-heading font-extrabold text-lg leading-none">15</span>
+                                </div>
+                                <div>
+                                    <h4 class="font-bold text-sm text-slate-900">Posyandu Balita & Lansia Serentak</h4>
+                                    <p class="text-xs text-slate-600 mt-0.5">08.00 WIB • Poskesdes & Balai RW 01–11</p>
+                                </div>
+                            </div>
+
+                            <div class="flex gap-3.5 p-3 rounded-2xl bg-slate-50 border border-slate-200/70">
+                                <div class="w-13 h-13 rounded-xl bg-slate-800 text-white flex flex-col items-center justify-center shrink-0 px-2.5 py-1.5">
+                                    <span class="text-[10px] font-bold uppercase">DES</span>
+                                    <span class="font-heading font-extrabold text-lg leading-none">19</span>
+                                </div>
+                                <div>
+                                    <h4 class="font-bold text-sm text-slate-900">Jumsih & Gerakan Tanam Pohon Mata Air</h4>
+                                    <p class="text-xs text-slate-600 mt-0.5">07.00 WIB • Hulu Mata Air Dusun III</p>
+                                </div>
+                            </div>
+
+                            <div class="flex gap-3.5 p-3 rounded-2xl bg-slate-50 border border-slate-200/70">
+                                <div class="w-13 h-13 rounded-xl bg-slate-800 text-white flex flex-col items-center justify-center shrink-0 px-2.5 py-1.5">
+                                    <span class="text-[10px] font-bold uppercase">DES</span>
+                                    <span class="font-heading font-extrabold text-lg leading-none">27</span>
+                                </div>
+                                <div>
+                                    <h4 class="font-bold text-sm text-slate-900">Musyawarah Desa Laporan Realisasi APBDes</h4>
+                                    <p class="text-xs text-slate-600 mt-0.5">09.00 WIB • GOR Desa Cikedokan</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 9. LAYANAN ASPIRASI & PENGADUAN WARGA (LAPOR KANG KADES) ==================== -->
+    <section id="pengaduan" class="py-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="bg-gradient-to-br from-emerald-900 via-emerald-850 to-slate-900 rounded-3xl p-6 sm:p-12 text-white shadow-xl overflow-hidden relative">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start relative z-10">
+                <!-- Keterangan & Daftar Laporan Terbaru -->
+                <div class="lg:col-span-5 space-y-5">
+                    <span class="inline-flex items-center gap-1.5 bg-amber-400 text-slate-950 text-xs font-extrabold px-3 py-1 rounded-full uppercase">
+                        <i data-lucide="megaphone" class="w-3.5 h-3.5"></i> Lapor Kang Kades
+                    </span>
+                    <h2 class="font-heading font-extrabold text-3xl text-white leading-tight">
+                        Sampaikan Aspirasi & Pengaduan Anda
+                    </h2>
+                    <p class="text-sm text-emerald-100/90 leading-relaxed">
+                        Temukan jalan desa rusak, lampu penerangan jalan umum (PJU) padam, saluran irigasi tersumbat, atau kendala pelayanan publik? Laporkan langsung agar segera ditindaklanjuti perangkat desa.
+                    </p>
+
+                    <div class="pt-2 space-y-3">
+                        <h4 class="text-xs font-bold uppercase tracking-wider text-amber-300">Tindak Lanjut Laporan Warga Terbaru:</h4>
+                        <div id="daftarAduanBox" class="space-y-2.5">
+                            <!-- Diisi dinamis lewat JS -->
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Form Pengaduan -->
+                <div class="lg:col-span-7 bg-white text-slate-800 rounded-2xl p-6 sm:p-8 shadow-lg">
+                    <h3 class="font-heading font-bold text-xl text-slate-900 mb-4">Formulir Laporan & Aspirasi Masyarakat</h3>
+                    <form id="formPengaduan" class="space-y-4">
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <div>
+                                <label class="block text-xs font-bold text-slate-700 mb-1">Nama Pelapor *</label>
+                                <input type="text" id="aduanNama" required placeholder="Contoh: Asep Rohman"
+                                    class="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:border-emerald-600">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold text-slate-700 mb-1">Nomor WhatsApp *</label>
+                                <input type="tel" id="aduanWa" required placeholder="Contoh: 0813-xxxx-xxxx"
+                                    class="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:border-emerald-600">
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <div>
+                                <label class="block text-xs font-bold text-slate-700 mb-1">Kategori Laporan *</label>
+                                <select id="aduanKategori" required class="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-sm bg-white focus:outline-none focus:border-emerald-600">
+                                    <option value="Infrastruktur & Jalan Desa">Infrastruktur & Jalan Desa</option>
+                                    <option value="Irigasi & Pertanian">Irigasi & Pertanian</option>
+                                    <option value="Pelayanan Administrasi">Pelayanan Administrasi</option>
+                                    <option value="Bantuan Sosial (Bansos)">Bantuan Sosial (Bansos)</option>
+                                    <option value="Keamanan & Kebersihan">Keamanan & Kebersihan Lingkungan</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold text-slate-700 mb-1">Lokasi Kejadian (RT/RW/Dusun) *</label>
+                                <input type="text" id="aduanLokasi" required placeholder="Contoh: Kp. Cikedokan RW 04"
+                                    class="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:border-emerald-600">
+                            </div>
+                        </div>
+
+                        <div>
+                            <label class="block text-xs font-bold text-slate-700 mb-1">Isi Laporan / Usulan Detail *</label>
+                            <textarea id="aduanIsi" rows="3" required placeholder="Jelaskan kronologi atau detail aspirasi Anda secara jelas..."
+                                class="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:border-emerald-600"></textarea>
+                        </div>
+
+                        <button type="submit" class="w-full py-3.5 px-6 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white font-bold text-sm shadow-md transition flex items-center justify-center gap-2">
+                            <i data-lucide="send" class="w-4 h-4"></i> Kirim Laporan ke Pemerintah Desa
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 10. FOOTER LENGKAP ==================== -->
+    <footer id="kontak" class="bg-slate-950 text-slate-300 pt-16 pb-8 border-t border-slate-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10 pb-12 border-b border-slate-800">
+                <!-- Kolom 1: Identitas Desa -->
+                <div class="space-y-4">
+                    <div class="flex items-center gap-3">
+                        <div class="w-10 h-10 rounded-xl bg-emerald-700 text-amber-300 flex items-center justify-center font-heading font-extrabold text-lg">
+                            CKD
+                        </div>
+                        <div>
+                            <h3 class="font-heading font-bold text-white text-base">PEMDES CIKEDOKAN</h3>
+                            <p class="text-xs text-slate-400">Kec. Bayongbong, Kab. Garut</p>
+                        </div>
+                    </div>
+                    <p class="text-xs text-slate-400 leading-relaxed">
+                        Website resmi Pemerintah Desa Cikedokan sebagai sarana keterbukaan informasi publik, promosi potensi daerah, dan pelayanan administrasi masyarakat berbasis digital.
+                    </p>
+                    <div class="flex items-center gap-3 pt-1">
+                        <a href="#beranda" class="w-9 h-9 rounded-lg bg-slate-900 border border-slate-800 hover:border-emerald-500 flex items-center justify-center text-slate-300 hover:text-white transition"><i data-lucide="instagram" class="w-4 h-4"></i></a>
+                        <a href="#beranda" class="w-9 h-9 rounded-lg bg-slate-900 border border-slate-800 hover:border-emerald-500 flex items-center justify-center text-slate-300 hover:text-white transition"><i data-lucide="facebook" class="w-4 h-4"></i></a>
+                        <a href="#beranda" class="w-9 h-9 rounded-lg bg-slate-900 border border-slate-800 hover:border-emerald-500 flex items-center justify-center text-slate-300 hover:text-white transition"><i data-lucide="youtube" class="w-4 h-4"></i></a>
+                    </div>
+                </div>
+
+                <!-- Kolom 2: Alamat & Jam Pelayanan -->
+                <div class="space-y-3">
+                    <h4 class="font-heading font-bold text-white text-sm uppercase tracking-wider">Kantor Pemerintahan</h4>
+                    <ul class="space-y-2.5 text-xs text-slate-400">
+                        <li class="flex items-start gap-2.5">
+                            <i data-lucide="map-pin" class="w-4 h-4 text-emerald-400 shrink-0 mt-0.5"></i>
+                            <span>Jl. Raya Cikedokan No. 01, Desa Cikedokan, Kec. Bayongbong, Kab. Garut, Jawa Barat 44162</span>
+                        </li>
+                        <li class="flex items-center gap-2.5">
+                            <i data-lucide="phone" class="w-4 h-4 text-emerald-400 shrink-0"></i>
+                            <span>(0262) 543-210 / WA: 0812-2345-6789</span>
+                        </li>
+                        <li class="flex items-center gap-2.5">
+                            <i data-lucide="mail" class="w-4 h-4 text-emerald-400 shrink-0"></i>
+                            <span>pemdes@cikedokan-garut.desa.id</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Kolom 3: Jam Operasional -->
+                <div class="space-y-3">
+                    <h4 class="font-heading font-bold text-white text-sm uppercase tracking-wider">Jam Pelayanan Kantor</h4>
+                    <ul class="space-y-2 text-xs text-slate-400">
+                        <li class="flex justify-between border-b border-slate-800 pb-1.5">
+                            <span>Senin – Kamis</span>
+                            <strong class="text-white">08.00 – 15.30 WIB</strong>
+                        </li>
+                        <li class="flex justify-between border-b border-slate-800 pb-1.5">
+                            <span>Jumat</span>
+                            <strong class="text-white">08.00 – 11.30 WIB</strong>
+                        </li>
+                        <li class="flex justify-between border-b border-slate-800 pb-1.5">
+                            <span>Sabtu – Minggu</span>
+                            <span class="text-rose-400 font-semibold">Tutup (Layanan Online 24 Jam)</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Kolom 4: Tautan Terkait -->
+                <div class="space-y-3">
+                    <h4 class="font-heading font-bold text-white text-sm uppercase tracking-wider">Tautan Lembaga</h4>
+                    <ul class="space-y-2 text-xs text-slate-400">
+                        <li><a href="https://garutkab.go.id" target="_blank" rel="noopener" class="hover:text-amber-400 transition flex items-center gap-1.5"><i data-lucide="external-link" class="w-3.5 h-3.5"></i> Portal Pemkab Garut</a></li>
+                        <li><a href="https://kemendesa.go.id" target="_blank" rel="noopener" class="hover:text-amber-400 transition flex items-center gap-1.5"><i data-lucide="external-link" class="w-3.5 h-3.5"></i> Kemendesa PDTT RI</a></li>
+                        <li><a href="https://disdukcapil.garutkab.go.id" target="_blank" rel="noopener" class="hover:text-amber-400 transition flex items-center gap-1.5"><i data-lucide="external-link" class="w-3.5 h-3.5"></i> Disdukcapil Kab. Garut</a></li>
+                        <li><a href="https://cekbansos.kemensos.go.id" target="_blank" rel="noopener" class="hover:text-amber-400 transition flex items-center gap-1.5"><i data-lucide="external-link" class="w-3.5 h-3.5"></i> Cek Bansos Kemensos</a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="pt-6 flex flex-col sm:flex-row justify-between items-center gap-3 text-xs text-slate-500">
+                <p>&copy; 2026 Pemerintah Desa Cikedokan, Kecamatan Bayongbong, Kabupaten Garut. Hak Cipta Dilindungi.</p>
+                <p>Dikelola oleh <span class="text-emerald-400 font-semibold">KIM & Tim Digitalisasi Desa Cikedokan</span></p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ==================== MODAL 1: PENGAJUAN SURAT ONLINE ==================== -->
+    <div id="suratModal" class="fixed inset-0 z-50 hidden bg-slate-950/75 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto">
+        <div class="bg-white rounded-3xl max-w-lg w-full p-6 sm:p-8 shadow-2xl relative my-8">
+            <button onclick="closeModal('suratModal')" aria-label="Tutup Modal" class="absolute top-5 right-5 p-2 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-600">
+                <i data-lucide="x" class="w-5 h-5"></i>
+            </button>
+
+            <div id="suratFormContainer">
+                <span class="text-xs font-bold uppercase tracking-wider text-emerald-700 bg-emerald-50 px-3 py-1 rounded-full">Layanan Mandiri Online</span>
+                <h3 class="font-heading font-extrabold text-xl sm:text-2xl text-slate-900 mt-2">Formulir Pengajuan Surat</h3>
+                <p class="text-xs text-slate-500 mt-1">Isi data sesuai KTP/KK untuk mendapatkan nomor resi pendaftaran otomatis.</p>
+
+                <form id="formPengajuanSurat" class="mt-5 space-y-3.5">
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 mb-1">Jenis Surat *</label>
+                        <select id="modalJenisSurat" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm bg-slate-50 font-semibold text-slate-800">
+                            <option value="Surat Keterangan Usaha (SKU)">Surat Keterangan Usaha (SKU)</option>
+                            <option value="Surat Keterangan Domisili">Surat Keterangan Domisili</option>
+                            <option value="Surat Pengantar SKCK">Surat Pengantar SKCK</option>
+                            <option value="Surat Keterangan Tidak Mampu (SKTM)">Surat Keterangan Tidak Mampu (SKTM)</option>
+                            <option value="Surat Pengantar KTP-el & Kartu Keluarga">Surat Pengantar KTP-el & Kartu Keluarga</option>
+                        </select>
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                        <div>
+                            <label class="block text-xs font-bold text-slate-700 mb-1">NIK (16 Digit) *</label>
+                            <input type="text" id="modalNik" maxlength="16" pattern="[0-9]{16}" required placeholder="320517xxxxxxxxxx"
+                                class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:border-emerald-600">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-slate-700 mb-1">Nama Lengkap *</label>
+                            <input type="text" id="modalNama" required placeholder="Sesuai e-KTP"
+                                class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:border-emerald-600">
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                        <div>
+                            <label class="block text-xs font-bold text-slate-700 mb-1">Alamat Kampung / RT / RW *</label>
+                            <input type="text" id="modalAlamat" required placeholder="Kp. Cikedokan RT 02/03"
+                                class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:border-emerald-600">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-slate-700 mb-1">Nomor WhatsApp Aktif *</label>
+                            <input type="tel" id="modalWa" required placeholder="0812xxxxxxxx"
+                                class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:border-emerald-600">
+                        </div>
+                    </div>
+
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 mb-1">Keperluan Pengajuan *</label>
+                        <textarea id="modalKeperluan" rows="2" required placeholder="Contoh: Persyaratan pengajuan modal usaha mikro BRI..."
+                            class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:border-emerald-600"></textarea>
+                    </div>
+
+                    <button type="submit" class="w-full py-3.5 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white font-bold text-sm shadow-md transition">
+                        Kirim Permohonan Surat
+                    </button>
+                </form>
+            </div>
+
+            <!-- Tampilan Sukses & Nomor Resi -->
+            <div id="suratSuccessContainer" class="hidden text-center py-4 space-y-4">
+                <div class="w-16 h-16 rounded-full bg-emerald-100 text-emerald-700 flex items-center justify-center mx-auto">
+                    <i data-lucide="check-circle-2" class="w-10 h-10"></i>
+                </div>
+                <h3 class="font-heading font-extrabold text-2xl text-slate-900">Pengajuan Berhasil Dikirim!</h3>
+                <p class="text-xs sm:text-sm text-slate-600">
+                    Simpan Nomor Resi di bawah ini untuk memantau status verifikasi berkas Anda:
+                </p>
+                <div class="bg-emerald-50 border-2 border-dashed border-emerald-500 rounded-2xl p-4">
+                    <span class="text-xs text-emerald-700 font-semibold block">NOMOR RESI PENGAJUAN</span>
+                    <strong id="generatedResiText" class="font-heading font-extrabold text-2xl text-emerald-900 tracking-wider select-all">CKD-2026-0000</strong>
+                </div>
+                <div class="flex gap-2 justify-center pt-2">
+                    <button onclick="copyResi()" class="px-4 py-2.5 rounded-xl bg-slate-800 text-white text-xs font-bold hover:bg-slate-700 flex items-center gap-1.5">
+                        <i data-lucide="copy" class="w-4 h-4"></i> Salin Resi
+                    </button>
+                    <button onclick="closeModal('suratModal')" class="px-5 py-2.5 rounded-xl bg-emerald-700 text-white text-xs font-bold hover:bg-emerald-800">
+                        Selesai
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== MODAL 2: DETAIL UMKM & POTENSI ==================== -->
+    <div id="umkmModal" class="fixed inset-0 z-50 hidden bg-slate-950/75 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-white rounded-3xl max-w-lg w-full p-6 sm:p-8 shadow-2xl relative">
+            <button onclick="closeModal('umkmModal')" aria-label="Tutup Modal" class="absolute top-5 right-5 p-2 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-600">
+                <i data-lucide="x" class="w-5 h-5"></i>
+            </button>
+            <div id="umkmModalBody"></div>
+        </div>
+    </div>
+
+    <!-- ==================== MODAL 3: BACA ARTIKEL BERITA ==================== -->
+    <div id="beritaModal" class="fixed inset-0 z-50 hidden bg-slate-950/75 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto">
+        <div class="bg-white rounded-3xl max-w-2xl w-full p-6 sm:p-8 shadow-2xl relative my-8">
+            <button onclick="closeModal('beritaModal')" aria-label="Tutup Modal" class="absolute top-5 right-5 p-2 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-600">
+                <i data-lucide="x" class="w-5 h-5"></i>
+            </button>
+            <div id="beritaModalBody"></div>
+        </div>
+    </div>
+
+    <!-- ==================== TOAST NOTIFICATION ==================== -->
+    <div id="toastNotif" class="fixed bottom-5 right-5 z-50 hidden bg-slate-900 text-white px-5 py-3.5 rounded-2xl shadow-xl border border-slate-700 flex items-center gap-3 text-xs sm:text-sm font-medium">
+        <i data-lucide="info" class="w-5 h-5 text-amber-400 shrink-0"></i>
+        <span id="toastMessage">Pesan notifikasi</span>
+    </div>
+
+    <!-- ==================== JAVASCRIPT LOGIC ==================== -->
+    <script>
+        // 1. Inisialisasi Ikon Lucide & Jam Real-Time WIB
+        document.addEventListener('DOMContentLoaded', () => {
+            lucide.createIcons();
+            updateClock();
+            setInterval(updateClock, 1000);
+            renderPerangkatDesa();
+            updateApbdesYear('2026');
+            renderUmkm('semua');
+            renderBerita('semua');
+            renderDaftarAduan();
+            initDemografiCharts();
+        });
+
+        function updateClock() {
+            const now = new Date();
+            const options = {
+                weekday: 'long',
+                year: 'numeric',
+                month: 'long',
+                day: 'numeric',
+                hour: '2-digit',
+                minute: '2-digit',
+                second: '2-digit',
+                timeZone: 'Asia/Jakarta'
+            };
+            const formatted = new Intl.DateTimeFormat('id-ID', options).format(now) + ' WIB';
+            const clockEl = document.getElementById('liveClock');
+            if (clockEl) clockEl.textContent = formatted;
+        }
+
+        // Toggle Mobile Menu
+        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+        const mobileMenu = document.getElementById('mobileMenu');
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+        document.querySelectorAll('.mobile-nav-link').forEach(link => {
+            link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
+        });
+
+        // Toast Helper (Menggantikan alert)
+        function showToast(msg) {
+            const toast = document.getElementById('toastNotif');
+            document.getElementById('toastMessage').textContent = msg;
+            toast.classList.remove('hidden');
+            setTimeout(() => {
+                toast.classList.add('hidden');
+            }, 4000);
+        }
+
+        // 2. Tab Profil Desa
+        function switchProfilTab(tabName) {
+            document.querySelectorAll('.profil-content').forEach(el => el.classList.add('hidden'));
+            document.querySelectorAll('.profil-tab').forEach(btn => {
+                btn.classList.remove('bg-emerald-700', 'text-white', 'shadow-md', 'font-bold');
+                btn.classList.add('bg-white', 'text-slate-700', 'border', 'border-slate-200', 'font-semibold');
+            });
+
+            document.getElementById(`content-${tabName}`).classList.remove('hidden');
+            const activeBtn = document.getElementById(`tab-${tabName}`);
+            activeBtn.classList.remove('bg-white', 'text-slate-700', 'border', 'border-slate-200', 'font-semibold');
+            activeBtn.classList.add('bg-emerald-700', 'text-white', 'shadow-md', 'font-bold');
+        }
+
+        // 3. Chart.js Demografi Penduduk
+        function initDemografiCharts() {
+            const ctxPekerjaan = document.getElementById('pekerjaanChart');
+            if (ctxPekerjaan) {
+                new Chart(ctxPekerjaan, {
+                    type: 'doughnut',
+                    data: {
+                        labels: ['Petani Hortikultura & Buruh Tani', 'Peternak Domba & Sapi', 'Pelaku UMKM & Pedagang', 'Karyawan Swasta / Wiraswasta', 'PNS / TNI / Polri / Guru'],
+                        datasets: [{
+                            data: [46, 18, 17, 13, 6],
+                            backgroundColor: ['#059669', '#d97706', '#0284c7', '#6366f1', '#64748b'],
+                            borderWidth: 2,
+                            borderColor: '#f8fafc'
+                        }]
+                    },
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        plugins: {
+                            legend: { position: 'bottom', labels: { boxWidth: 12, font: { size: 11 } } }
+                        }
+                    }
+                });
+            }
+
+            const ctxUsia = document.getElementById('usiaChart');
+            if (ctxUsia) {
+                new Chart(ctxUsia, {
+                    type: 'bar',
+                    data: {
+                        labels: ['0–14 Thn', '15–29 Thn', '30–49 Thn', '50–64 Thn', '65+ Thn'],
+                        datasets: [
+                            { label: 'Laki-laki', data: [820, 940, 1020, 480, 208], backgroundColor: '#059669', borderRadius: 6 },
+                            { label: 'Perempuan', data: [790, 915, 985, 465, 219], backgroundColor: '#eab308', borderRadius: 6 }
+                        ]
+                    },
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        scales: {
+                            y: { beginAtZero: true, grid: { color: '#e2e8f0' } },
+                            x: { grid: { display: false } }
+                        },
+                        plugins: {
+                            legend: { position: 'bottom', labels: { boxWidth: 12, font: { size: 11 } } }
+                        }
+                    }
+                });
+            }
+        }
+
+        // 4. Data Perangkat Desa
+        const dataPerangkat = [
+            { jabatan: 'Kaur Tata Usaha & Umum', nama: 'Rina Marlina, A.Md.', tugas: 'Ketatausahaan, kearsipan & inventaris aset desa' },
+            { jabatan: 'Kaur Keuangan', nama: 'Yusuf Maulana, S.E.', tugas: 'Penatausahaan keuangan & pelaporan Siskeudes' },
+            { jabatan: 'Kaur Perencanaan', nama: 'Hilman Fauzi, S.T.', tugas: 'Penyusunan RPJMDes, RKPDes & monitoring pembangunan' },
+            { jabatan: 'Kasi Pemerintahan', nama: 'Ade Suryana', tugas: 'Administrasi kependudukan, pertanahan & ketertiban' },
+            { jabatan: 'Kasi Kesejahteraan', nama: 'Enjang Rohimat', tugas: 'Pembangunan sarana prasarana & pemberdayaan ekonomi' },
+            { jabatan: 'Kasi Pelayanan', nama: 'Ai Nurhayati, S.Sos.', tugas: 'Pelayanan surat warga, bansos & pembinaan keagamaan' },
+            { jabatan: 'Kepala Dusun I (Cikedokan Kidul)', nama: 'Oman Abdurahman', tugas: 'Koordinator wilayah RW 01 s/d RW 04' },
+            { jabatan: 'Kepala Dusun II (Cikedokan Tengah)', nama: 'Dadan Ramdani', tugas: 'Koordinator wilayah RW 05 s/d RW 08' },
+            { jabatan: 'Kepala Dusun III (Pasir Eurih)', nama: 'Sopian Hadi', tugas: 'Koordinator wilayah RW 09 s/d RW 11' }
+        ];
+
+        function renderPerangkatDesa() {
+            const grid = document.getElementById('perangkatGrid');
+            grid.innerHTML = dataPerangkat.map(item => `
+                <div class="bg-white rounded-2xl p-5 shadow-sm border border-slate-200/90 hover:border-emerald-400 transition flex items-start gap-3.5">
+                    <div class="w-11 h-11 rounded-xl bg-emerald-50 text-emerald-700 flex items-center justify-center shrink-0 font-bold text-sm">
+                        <i data-lucide="user-check" class="w-5 h-5"></i>
+                    </div>
+                    <div>
+                        <span class="text-[11px] font-bold text-emerald-700 uppercase tracking-wide block">${item.jabatan}</span>
+                        <h4 class="font-heading font-bold text-base text-slate-900">${item.nama}</h4>
+                        <p class="text-xs text-slate-500 mt-0.5">${item.tugas}</p>
+                    </div>
+                </div>
+            `).join('');
+            lucide.createIcons();
+        }
+
+        // 5. Sistem Pengajuan & Pelacakan Surat Online
+        const databaseResi = {
+            'CKD-2026-8841': {
+                nama: 'Asep Sunandar',
+                jenis: 'Surat Keterangan Usaha (SKU)',
+                tanggal: '09 Desember 2026',
+                status: 'Selesai & Siap Diambil',
+                warna: 'text-emerald-300',
+                catatan: 'Dokumen telah ditandatangani secara elektronik oleh Kepala Desa. Silakan ambil fisik surat di Loket Pelayanan.'
+            },
+            'CKD-2026-8842': {
+                nama: 'Siti Nurhaliza',
+                jenis: 'Surat Pengantar SKCK',
+                tanggal: '10 Desember 2026',
+                status: 'Sedang Diverifikasi Kasi Pemerintahan',
+                warna: 'text-amber-300',
+                catatan: 'Berkas KTP & KK telah sesuai, menunggu tanda tangan Kepala Desa.'
+            }
+        };
+
+        function openSuratModal(jenisSurat) {
+            document.getElementById('suratFormContainer').classList.remove('hidden');
+            document.getElementById('suratSuccessContainer').classList.add('hidden');
+            const selectEl = document.getElementById('modalJenisSurat');
+            if (jenisSurat) {
+                for (let opt of selectEl.options) {
+                    if (opt.value === jenisSurat) selectEl.value = jenisSurat;
+                }
+            }
+            document.getElementById('suratModal').classList.remove('hidden');
+        }
+
+        function closeModal(modalId) {
+            document.getElementById(modalId).classList.add('hidden');
+        }
+
+        document.getElementById('formPengajuanSurat').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const jenis = document.getElementById('modalJenisSurat').value;
+            const nama = document.getElementById('modalNama').value;
+            const randomNum = Math.floor(1000 + Math.random() * 9000);
+            const resiBaru = `CKD-2026-${randomNum}`;
+
+            databaseResi[resiBaru] = {
+                nama: nama,
+                jenis: jenis,
+                tanggal: '10 Desember 2026',
+                status: 'Diterima Sistem (Menunggu Verifikasi Admin)',
+                warna: 'text-amber-300',
+                catatan: 'Permohonan telah masuk ke antrean operator pelayanan Desa Cikedokan.'
+            };
+
+            document.getElementById('generatedResiText').textContent = resiBaru;
+            document.getElementById('suratFormContainer').classList.add('hidden');
+            document.getElementById('suratSuccessContainer').classList.remove('hidden');
+            this.reset();
+            showToast(`Permohonan surat berhasil dibuat dengan Resi ${resiBaru}`);
+        });
+
+        function copyResi() {
+            const resiText = document.getElementById('generatedResiText').textContent;
+            const tempInput = document.createElement('input');
+            tempInput.value = resiText;
+            document.body.appendChild(tempInput);
+            tempInput.select();
+            document.execCommand('copy');
+            document.body.removeChild(tempInput);
+            showToast(`Nomor Resi ${resiText} berhasil disalin!`);
+        }
+
+        document.getElementById('lacakForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const kode = document.getElementById('inputResi').value.trim().toUpperCase();
+            const box = document.getElementById('hasilLacakBox');
+            box.classList.remove('hidden');
+
+            if (databaseResi[kode]) {
+                const data = databaseResi[kode];
+                box.innerHTML = `
+                    <div class="space-y-1">
+                        <div class="flex justify-between items-center">
+                            <span class="font-bold text-white">${kode}</span>
+                            <span class="font-bold ${data.warna}">${data.status}</span>
+                        </div>
+                        <p class="text-slate-300">Pemohon: <strong>${data.nama}</strong> • ${data.jenis}</p>
+                        <p class="text-slate-400 text-[11px] pt-1 border-t border-white/10">${data.catatan}</p>
+                    </div>
+                `;
+            } else {
+                box.innerHTML = `
+                    <p class="text-rose-300 font-semibold">Nomor resi "${kode}" tidak ditemukan. Pastikan format benar (contoh: CKD-2026-8841).</p>
+                `;
+            }
+        });
+
+        // 6. Data & Interaksi Transparansi APBDes (2024, 2025, 2026)
+        const apbdesData = {
+            '2024': {
+                pendapatanTotal: 'Rp 2.190.400.000',
+                belanjaTotal: 'Rp 2.155.000.000',
+                serapan: '98,4%',
+                surplus: 'Rp 35.400.000',
+                pendapatan: [
+                    { nama: 'Dana Desa (DD - APBN)', nilai: 'Rp 1.245.000.000', persen: 57 },
+                    { nama: 'Alokasi Dana Desa (ADD - APBD Garut)', nilai: 'Rp 740.200.000', persen: 34 },
+                    { nama: 'Bagi Hasil Pajak & Retribusi Daerah', nilai: 'Rp 125.200.000', persen: 6 },
+                    { nama: 'Pendapatan Asli Desa (PADes & BUMDes)', nilai: 'Rp 80.000.000', persen: 3 }
+                ],
+                belanja: [
+                    { nama: 'Bidang Pelaksanaan Pembangunan Desa', nilai: 'Rp 948.200.000', persen: 44 },
+                    { nama: 'Bidang Penyelenggaraan Pemerintahan', nilai: 'Rp 668.050.000', persen: 31 },
+                    { nama: 'Bidang Pemberdayaan Masyarakat', nilai: 'Rp 258.600.000', persen: 12 },
+                    { nama: 'Bidang Penanggulangan Bencana & Mendesak (BLT)', nilai: 'Rp 172.400.000', persen: 8 },
+                    { nama: 'Bidang Pembinaan Kemasyarakatan', nilai: 'Rp 107.750.000', persen: 5 }
+                ]
+            },
+            '2025': {
+                pendapatanTotal: 'Rp 2.342.800.000',
+                belanjaTotal: 'Rp 2.301.500.000',
+                serapan: '98,2%',
+                surplus: 'Rp 41.300.000',
+                pendapatan: [
+                    { nama: 'Dana Desa (DD - APBN)', nilai: 'Rp 1.320.000.000', persen: 56 },
+                    { nama: 'Alokasi Dana Desa (ADD - APBD Garut)', nilai: 'Rp 792.800.000', persen: 34 },
+                    { nama: 'Bagi Hasil Pajak & Retribusi Daerah', nilai: 'Rp 135.000.000', persen: 6 },
+                    { nama: 'Pendapatan Asli Desa (PADes & BUMDes)', nilai: 'Rp 95.000.000', persen: 4 }
+                ],
+                belanja: [
+                    { nama: 'Bidang Pelaksanaan Pembangunan Desa', nilai: 'Rp 1.035.675.000', persen: 45 },
+                    { nama: 'Bidang Penyelenggaraan Pemerintahan', nilai: 'Rp 690.450.000', persen: 30 },
+                    { nama: 'Bidang Pemberdayaan Masyarakat', nilai: 'Rp 299.195.000', persen: 13 },
+                    { nama: 'Bidang Penanggulangan Bencana & Mendesak (BLT)', nilai: 'Rp 161.105.000', persen: 7 },
+                    { nama: 'Bidang Pembinaan Kemasyarakatan', nilai: 'Rp 115.075.000', persen: 5 }
+                ]
+            },
+            '2026': {
+                pendapatanTotal: 'Rp 2.485.600.000',
+                belanjaTotal: 'Rp 2.430.150.000',
+                serapan: '88,4%',
+                surplus: 'Rp 55.450.000',
+                pendapatan: [
+                    { nama: 'Dana Desa (DD - APBN)', nilai: 'Rp 1.395.000.000', persen: 56 },
+                    { nama: 'Alokasi Dana Desa (ADD - APBD Garut)', nilai: 'Rp 835.600.000', persen: 34 },
+                    { nama: 'Bagi Hasil Pajak & Retribusi Daerah', nilai: 'Rp 145.000.000', persen: 6 },
+                    { nama: 'Pendapatan Asli Desa (PADes & BUMDes)', nilai: 'Rp 110.000.000', persen: 4 }
+                ],
+                belanja: [
+                    { nama: 'Bidang Pelaksanaan Pembangunan Desa', nilai: 'Rp 1.093.567.500', persen: 45 },
+                    { nama: 'Bidang Penyelenggaraan Pemerintahan', nilai: 'Rp 704.743.500', persen: 29 },
+                    { nama: 'Bidang Pemberdayaan Masyarakat & Ketahanan Pangan', nilai: 'Rp 340.221.000', persen: 14 },
+                    { nama: 'Bidang Penanggulangan Bencana & Mendesak (BLT)', nilai: 'Rp 170.110.500', persen: 7 },
+                    { nama: 'Bidang Pembinaan Kemasyarakatan', nilai: 'Rp 121.507.500', persen: 5 }
+                ]
+            }
+        };
+
+        const proyekInfrastruktur = [
+            { nama: 'Rabat Beton Jalan Usaha Tani Blok Pasir Eurih (650m)', sumber: 'Dana Desa 2026', anggaran: 'Rp 245.000.000', progres: 100 },
+            { nama: 'Rehabilitasi Saluran Irigasi Tersier Cikedokan Kidul', sumber: 'Dana Desa (Ketahanan Pangan)', anggaran: 'Rp 168.500.000', progres: 85 },
+            { nama: 'Pembangunan Tembok Penahan Tanah (TPT) RW 07', sumber: 'Banprov Jawa Barat', anggaran: 'Rp 130.000.000', progres: 75 },
+            { nama: 'Pemasangan 25 Titik PJU Tenaga Surya Jalan Poros Desa', sumber: 'ADD Kab. Garut', anggaran: 'Rp 92.000.000', progres: 100 }
+        ];
+
+        function updateApbdesYear(year) {
+            document.querySelectorAll('.year-btn').forEach(b => {
+                b.classList.remove('bg-emerald-600', 'text-white', 'shadow', 'font-bold');
+                b.classList.add('text-slate-300', 'font-semibold');
+            });
+            const activeBtn = document.getElementById(`btn-year-${year}`);
+            activeBtn.classList.remove('text-slate-300', 'font-semibold');
+            activeBtn.classList.add('bg-emerald-600', 'text-white', 'shadow', 'font-bold');
+
+            const d = apbdesData[year];
+            document.getElementById('apbdes-pendapatan').textContent = d.pendapatanTotal;
+            document.getElementById('apbdes-belanja').textContent = d.belanjaTotal;
+            document.getElementById('apbdes-serapan').textContent = d.serapan;
+            document.getElementById('apbdes-surplus').textContent = d.surplus;
+
+            document.getElementById('list-pendapatan').innerHTML = d.pendapatan.map(item => `
+                <div>
+                    <div class="flex justify-between text-xs sm:text-sm mb-1.5">
+                        <span class="text-slate-200 font-medium">${item.nama}</span>
+                        <span class="font-bold text-emerald-400">${item.nilai} (${item.persen}%)</span>
+                    </div>
+                    <div class="w-full bg-slate-700 rounded-full h-2.5">
+                        <div class="bg-emerald-400 h-2.5 rounded-full transition-all duration-500" style="width: ${item.persen}%"></div>
+                    </div>
+                </div>
+            `).join('');
+
+            document.getElementById('list-belanja').innerHTML = d.belanja.map(item => `
+                <div>
+                    <div class="flex justify-between text-xs sm:text-sm mb-1.5">
+                        <span class="text-slate-200 font-medium">${item.nama}</span>
+                        <span class="font-bold text-amber-400">${item.nilai} (${item.persen}%)</span>
+                    </div>
+                    <div class="w-full bg-slate-700 rounded-full h-2.5">
+                        <div class="bg-amber-400 h-2.5 rounded-full transition-all duration-500" style="width: ${item.persen}%"></div>
+                    </div>
+                </div>
+            `).join('');
+
+            document.getElementById('proyekList').innerHTML = proyekInfrastruktur.map(p => `
+                <div class="bg-slate-900/80 border border-slate-700/80 rounded-2xl p-4">
+                    <div class="flex justify-between items-start gap-2 mb-2">
+                        <h4 class="font-bold text-sm text-white">${p.nama}</h4>
+                        <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full ${p.progres === 100 ? 'bg-emerald-500/20 text-emerald-300' : 'bg-amber-500/20 text-amber-300'} shrink-0">
+                            ${p.progres === 100 ? 'Selesai 100%' : 'Progres ' + p.progres + '%'}
+                        </span>
+                    </div>
+                    <p class="text-xs text-slate-400 mb-3">Sumber: ${p.sumber} • Anggaran: <strong class="text-slate-200">${p.anggaran}</strong></p>
+                    <div class="w-full bg-slate-800 rounded-full h-2">
+                        <div class="${p.progres === 100 ? 'bg-emerald-400' : 'bg-amber-400'} h-2 rounded-full" style="width: ${p.progres}%"></div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // 7. Data Potensi & Produk UMKM Unggulan
+        const dataUmkm = [
+            {
+                id: 1,
+                kategori: 'pertanian',
+                badge: 'Hortikultura Unggulan',
+                nama: 'Kentang Granola & Sayuran Segar Bayongbong',
+                produsen: 'Gapoktan Tani Makmur Cikedokan',
+                harga: 'Rp 14.000 / Kg (Harga Kebun)',
+                wa: '6281223456781',
+                warna: 'from-emerald-600 to-teal-800',
+                emoji: '🥔',
+                deskripsi: 'Hasil panen langsung dari lahan dataran tinggi kaki Gunung Cikuray dengan kualitas super, bersih, dan pasokan rutin untuk pasar induk maupun supermarket.'
+            },
+            {
+                id: 2,
+                kategori: 'pertanian',
+                badge: 'Peternakan Lokal',
+                nama: 'Pembibitan & Penggemukan Domba Garut',
+                produsen: 'Kelompok Ternak Sauyunan RW 06',
+                harga: 'Mulai Rp 3.200.000 / Ekor',
+                wa: '6281223456782',
+                warna: 'from-amber-600 to-orange-800',
+                emoji: '🐏',
+                deskripsi: 'Budidaya Domba Garut asli berpostur tangkas dan pedaging unggul dengan pakan hijauan alami pegunungan. Siap melayani kebutuhan qurban, aqiqah, dan bibit ternak.'
+            },
+            {
+                id: 3,
+                kategori: 'kuliner',
+                badge: 'Kopi Spesialti Garut',
+                nama: 'Kopi Arabika Cikuray – Cikedokan Roast',
+                produsen: 'UMKM Kopi Buhun Bayongbong',
+                harga: 'Rp 65.000 / 250 gr',
+                wa: '6281223456783',
+                warna: 'from-stone-700 to-stone-900',
+                emoji: '☕',
+                deskripsi: 'Biji kopi Arabika petik merah dari kebun rakyat ketinggian 1.250 mdpl. Tersedia proses Full Wash, Honey, dan Natural dengan cita rasa floral & fruity khas Garut.'
+            },
+            {
+                id: 4,
+                kategori: 'kuliner',
+                badge: 'Olahan Pangan UMKM',
+                nama: 'Opak Ketan Bakar & Keripik Kentang Renyah',
+                produsen: 'KWT Melati Berkah (Ibu Yayah)',
+                harga: 'Rp 18.000 / Kemasan',
+                wa: '6281223456784',
+                warna: 'from-yellow-600 to-amber-800',
+                emoji: '🍘',
+                deskripsi: 'Camilan khas Sunda berbahan beras ketan pilihan dan kentang segar lokal tanpa pengawet buatan. Sudah bersertifikat P-IRT dan Halal MUI.'
+            },
+            {
+                id: 5,
+                kategori: 'wisata',
+                badge: 'Agrowisata & Edukasi',
+                nama: 'Wisata Petik Stroberi & Camping Ground Pasir Eurih',
+                produsen: 'Pokdarwis Pesona Cikedokan',
+                harga: 'Tiket Masuk Rp 15.000',
+                wa: '6281223456785',
+                warna: 'from-sky-600 to-indigo-800',
+                emoji: '⛺',
+                deskripsi: 'Destinasi wisata keluarga dengan panorama matahari terbit Gunung Cikuray, kebun edukasi petik buah stroberi, serta area berkemah yang sejuk dan asri.'
+            },
+            {
+                id: 6,
+                kategori: 'wisata',
+                badge: 'Kerajinan Tangan',
+                nama: 'Anyaman Bambu & Boboko Khas Priangan',
+                produsen: 'Sentra Kriya Bambu Dusun I',
+                harga: 'Rp 35.000 – Rp 150.000',
+                wa: '6281223456786',
+                warna: 'from-lime-700 to-emerald-900',
+                emoji: '🧺',
+                deskripsi: 'Kerajinan anyaman bambu halus buatan pengrajin turun-temurun untuk perlengkapan rumah tangga, restoran Sunda, hingga suvenir pernikahan.'
+            }
+        ];
+
+        function renderUmkm(filter) {
+            document.querySelectorAll('.umkm-filter').forEach(btn => {
+                btn.classList.remove('bg-emerald-700', 'text-white', 'font-bold');
+                btn.classList.add('bg-white', 'text-slate-700', 'border', 'border-slate-200', 'font-semibold');
+            });
+            event?.target?.classList?.remove('bg-white', 'text-slate-700', 'border', 'border-slate-200', 'font-semibold');
+            event?.target?.classList?.add('bg-emerald-700', 'text-white', 'font-bold');
+
+            const filtered = filter === 'semua' ? dataUmkm : dataUmkm.filter(u => u.kategori === filter);
+            document.getElementById('umkmGrid').innerHTML = filtered.map(u => `
+                <div class="bg-white rounded-2xl overflow-hidden shadow-sm border border-slate-200 hover:shadow-lg transition flex flex-col justify-between">
+                    <div>
+                        <div class="h-40 bg-gradient-to-br ${u.warna} p-5 flex flex-col justify-between text-white relative">
+                            <span class="self-start text-[11px] font-bold bg-black/30 backdrop-blur-sm px-3 py-1 rounded-full">${u.badge}</span>
+                            <div class="text-5xl self-end drop-shadow">${u.emoji}</div>
+                        </div>
+                        <div class="p-5">
+                            <p class="text-xs font-semibold text-emerald-700">${u.produsen}</p>
+                            <h3 class="font-heading font-bold text-lg text-slate-900 mt-1">${u.nama}</h3>
+                            <p class="text-xs text-slate-600 mt-2 line-clamp-2">${u.deskripsi}</p>
+                            <p class="font-bold text-sm text-amber-700 mt-3">${u.harga}</p>
+                        </div>
+                    </div>
+                    <div class="px-5 pb-5 flex gap-2">
+                        <button onclick="openUmkmDetail(${u.id})" class="flex-1 py-2.5 px-3 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-bold transition">
+                            Detail Produk
+                        </button>
+                        <a href="https://wa.me/${u.wa}?text=Sampurasun,%20saya%20tertarik%20dengan%20produk%20${encodeURIComponent(u.nama)}%20di%20Portal%20Desa%20Cikedokan" target="_blank" rel="noopener"
+                            class="flex-1 py-2.5 px-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold transition flex items-center justify-center gap-1.5">
+                            <i data-lucide="message-circle" class="w-4 h-4"></i> WhatsApp
+                        </a>
+                    </div>
+                </div>
+            `).join('');
+            lucide.createIcons();
+        }
+
+        function openUmkmDetail(id) {
+            const u = dataUmkm.find(item => item.id === id);
+            if (!u) return;
+            document.getElementById('umkmModalBody').innerHTML = `
+                <div class="space-y-4">
+                    <div class="h-36 rounded-2xl bg-gradient-to-br ${u.warna} p-5 flex items-center justify-between text-white">
+                        <div>
+                            <span class="text-xs font-bold bg-black/30 px-3 py-1 rounded-full">${u.badge}</span>
+                            <h3 class="font-heading font-extrabold text-xl mt-2">${u.nama}</h3>
+                        </div>
+                        <span class="text-6xl">${u.emoji}</span>
+                    </div>
+                    <div class="bg-slate-50 p-4 rounded-xl border border-slate-200 text-xs space-y-1">
+                        <p><strong>Pelaku Usaha / Kelompok:</strong> ${u.produsen}</p>
+                        <p><strong>Estimasi Harga:</strong> <span class="text-emerald-700 font-bold">${u.harga}</span></p>
+                        <p><strong>Lokasi:</strong> Desa Cikedokan, Kec. Bayongbong, Kab. Garut</p>
+                    </div>
+                    <p class="text-sm text-slate-600 leading-relaxed">${u.deskripsi}</p>
+                    <a href="https://wa.me/${u.wa}?text=Sampurasun,%20saya%20ingin%20memesan%20${encodeURIComponent(u.nama)}" target="_blank" rel="noopener"
+                        class="w-full py-3.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm flex items-center justify-center gap-2">
+                        <i data-lucide="message-circle" class="w-5 h-5"></i> Hubungi Penjual via WhatsApp
+                    </a>
+                </div>
+            `;
+            document.getElementById('umkmModal').classList.remove('hidden');
+            lucide.createIcons();
+        }
+
+        // 8. Data Berita Desa
+        const dataBerita = [
+            {
+                id: 1,
+                kategori: 'Pemerintahan',
+                tanggal: '08 Desember 2026',
+                penulis: 'Admin Pemdes',
+                judul: 'Musrenbangdes Cikedokan Tetapkan 5 Program Prioritas Pembangunan Tahun 2027',
+                ringkasan: 'Pemerintah Desa bersama BPD dan tokoh masyarakat menyepakati fokus peningkatan jalan usaha tani, irigasi, dan digitalisasi UMKM.',
+                isi: 'BAYONGBONG, GARUT – Pemerintah Desa Cikedokan bersama Badan Permusyawaratan Desa (BPD), LPM, serta perwakilan RT/RW sukses menyelenggarakan Musyawarah Perencanaan Pembangunan Desa (Musrenbangdes) di Aula Kantor Desa Cikedokan. Kepala Desa H. Asep Saepudin menegaskan bahwa lima program prioritas yang disepakati meliputi rabat beton jalan usaha tani, rehabilitasi jaringan irigasi tersier, penguatan modal BUMDes, penanganan stunting terpadu, serta pelatihan pemasaran digital bagi pelaku UMKM muda.'
+            },
+            {
+                id: 2,
+                kategori: 'Pembangunan',
+                tanggal: '04 Desember 2026',
+                penulis: 'Tim TPK Desa',
+                judul: 'Pengecoran Jalan Usaha Tani Pasir Eurih Rampung 100%, Petani Kini Lebih Mudah Angkut Panen',
+                ringkasan: 'Akses jalan sepanjang 650 meter yang menghubungkan sentra kebun kentang dan wortel di Dusun III kini mulus dilalui kendaraan roda empat.',
+                isi: 'CIKEODOKAN – Melalui program Padat Karya Tunai Desa (PKTD) yang bersumber dari Dana Desa Tahun Anggaran 2026, pembangunan rabat beton Jalan Usaha Tani di Blok Pasir Eurih Dusun III telah rampung 100 persen. Infrastruktur ini memangkas biaya angkut hasil panen hortikultura warga hingga 35 persen sekaligus mempermudah mobilitas warga menuju kawasan agrowisata.'
+            },
+            {
+                id: 3,
+                kategori: 'Sosial',
+                tanggal: '29 November 2026',
+                penulis: 'Karang Taruna',
+                judul: 'Pelatihan Digitalisasi & Kemasan Modern Bagi 45 Pelaku UMKM Desa Cikedokan',
+                ringkasan: 'Bekerja sama dengan Diskop UKM Kabupaten Garut, pelaku usaha pangan lokal dilatih fotografi produk dan pemasaran marketplace.',
+                isi: 'GARUT – Sebanyak 45 pelaku UMKM dan anggota Kelompok Wanita Tani (KWT) Desa Cikedokan mengikuti bimbingan teknis desain kemasan higienis dan pemasaran digital. Kegiatan yang digagas oleh Kasi Pelayanan bersama Karang Taruna Tunas Cikuray ini bertujuan memperluas jangkauan pasar produk olahan kentang, opak ketan, dan kopi Arabika Cikedokan hingga ke luar Kabupaten Garut.'
+            },
+            {
+                id: 4,
+                kategori: 'Sosial',
+                tanggal: '22 November 2026',
+                penulis: 'TP-PKK Desa',
+                judul: 'Gerakan Gotong Royong Jumsih & Penanaman 500 Bibit Pohon di Area Sumber Mata Air',
+                ringkasan: 'Warga dari tiga dusun bahu-membahu membersihkan saluran air dan menanam pohon keras demi menjaga debit air bersih.',
+                isi: 'CIKEODOKAN – Ratusan warga Desa Cikedokan bersama aparatur desa, Babinsa, dan Bhabinkamtibmas menggelar aksi Jumat Bersih (Jumsih) sekaligus reboisasi di kawasan hulu mata air Dusun III. Sebanyak 500 bibit pohon aren, mahoni, dan alpukat ditanam untuk menjaga kelestarian ekosistem kaki Gunung Cikuray.'
+            }
+        ];
+
+        function renderBerita(kategori) {
+            document.querySelectorAll('.berita-filter').forEach(btn => {
+                btn.classList.remove('bg-emerald-700', 'text-white', 'font-bold');
+                btn.classList.add('bg-white', 'text-slate-700', 'border', 'border-slate-200', 'font-semibold');
+            });
+            event?.target?.classList?.remove('bg-white', 'text-slate-700', 'border', 'border-slate-200', 'font-semibold');
+            event?.target?.classList?.add('bg-emerald-700', 'text-white', 'font-bold');
+
+            const filtered = kategori === 'semua' ? dataBerita : dataBerita.filter(b => b.kategori === kategori);
+            document.getElementById('beritaGrid').innerHTML = filtered.map(b => `
+                <article class="bg-white rounded-2xl p-6 shadow-sm border border-slate-200 hover:border-emerald-400 transition flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between text-xs mb-3">
+                            <span class="font-bold text-emerald-700 bg-emerald-50 px-2.5 py-1 rounded-full">${b.kategori}</span>
+                            <span class="text-slate-400">${b.tanggal}</span>
+                        </div>
+                        <h3 class="font-heading font-bold text-lg text-slate-900 leading-snug hover:text-emerald-700 cursor-pointer" onclick="openBeritaModal(${b.id})">
+                            ${b.judul}
+                        </h3>
+                        <p class="text-xs sm:text-sm text-slate-600 mt-2.5 leading-relaxed">
+                            ${b.ringkasan}
+                        </p>
+                    </div>
+                    <div class="pt-4 mt-4 border-t border-slate-100 flex items-center justify-between">
+                        <span class="text-xs text-slate-400">Oleh: ${b.penulis}</span>
+                        <button onclick="openBeritaModal(${b.id})" class="text-xs font-bold text-emerald-700 hover:text-emerald-800 flex items-center gap-1">
+                            Baca Selengkapnya <i data-lucide="arrow-up-right" class="w-3.5 h-3.5"></i>
+                        </button>
+                    </div>
+                </article>
+            `).join('');
+            lucide.createIcons();
+        }
+
+        function openBeritaModal(id) {
+            const b = dataBerita.find(item => item.id === id);
+            if (!b) return;
+            document.getElementById('beritaModalBody').innerHTML = `
+                <div class="space-y-4">
+                    <div class="flex items-center gap-3 text-xs">
+                        <span class="font-bold bg-emerald-100 text-emerald-800 px-3 py-1 rounded-full">${b.kategori}</span>
+                        <span class="text-slate-500">${b.tanggal} • Oleh ${b.penulis}</span>
+                    </div>
+                    <h3 class="font-heading font-extrabold text-2xl text-slate-900 leading-snug">${b.judul}</h3>
+                    <div class="p-4 rounded-2xl bg-emerald-50/70 border border-emerald-100 text-xs sm:text-sm text-emerald-950 font-medium">
+                        ${b.ringkasan}
+                    </div>
+                    <p class="text-sm sm:text-base text-slate-700 leading-relaxed">${b.isi}</p>
+                </div>
+            `;
+            document.getElementById('beritaModal').classList.remove('hidden');
+        }
+
+        // 9. Form Pengaduan Warga (Lapor Kang Kades)
+        const daftarAduan = [
+            { nama: 'Hendra S.', lokasi: 'RW 03', kategori: 'Infrastruktur', isi: 'Lampu PJU dekat pertigaan Masjid Al-Ikhlas mati.', status: 'Selesai Diperbaiki', warna: 'bg-emerald-500/20 text-emerald-300' },
+            { nama: 'Ibu Imas', lokasi: 'RW 08', kategori: 'Irigasi', isi: 'Pengerukan sedimen saluran air irigasi blok sawah tengah.', status: 'Dalam Penanganan TPK', warna: 'bg-amber-500/20 text-amber-300' }
+        ];
+
+        function renderDaftarAduan() {
+            document.getElementById('daftarAduanBox').innerHTML = daftarAduan.map(a => `
+                <div class="p-3.5 rounded-xl bg-white/10 border border-white/15 text-xs">
+                    <div class="flex justify-between items-center mb-1">
+                        <strong class="text-white">${a.nama} (${a.lokasi})</strong>
+                        <span class="px-2 py-0.5 rounded-full text-[10px] font-bold ${a.warna}">${a.status}</span>
+                    </div>
+                    <p class="text-emerald-100/80">${a.isi}</p>
+                </div>
+            `).join('');
+        }
+
+        document.getElementById('formPengaduan').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const nama = document.getElementById('aduanNama').value;
+            const lokasi = document.getElementById('aduanLokasi').value;
+            const kategori = document.getElementById('aduanKategori').value;
+            const isi = document.getElementById('aduanIsi').value;
+
+            daftarAduan.unshift({
+                nama: nama,
+                lokasi: lokasi,
+                kategori: kategori,
+                isi: isi,
+                status: 'Diterima & Diteruskan ke Kasi Terkait',
+                warna: 'bg-sky-500/20 text-sky-300'
+            });
+
+            renderDaftarAduan();
+            this.reset();
+            showToast('Terima kasih! Aspirasi/laporan Anda telah tercatat di sistem Lapor Kang Kades.');
+        });
+    </script>
+</body>
+</html>
